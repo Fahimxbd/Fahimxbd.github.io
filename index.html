@@ -393,6 +393,47 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 @media(max-height:550px) and (orientation:landscape){.hero{min-height:440px}.menu-panel{padding-top:85px;padding-bottom:22px}.menu-panel a.menu-link{font-size:36px}.menu-panel .menu-bottom{margin-top:25px}}
 @media(prefers-reduced-motion:reduce){.hero-marquee-track{animation:none!important;transform:none}.hero-marquee-track>div{font-size:clamp(48px,13vw,150px)}}
 
+
+/* Editorial contact footer */
+.contact{background:#1c1d20;color:#fff;border-radius:0;padding:clamp(100px,13vw,180px) 5vw 38px;overflow:hidden}
+.contact-inner{max-width:1220px;margin:0 auto}
+.contact-heading{position:relative;padding-right:42px}
+.contact .contact-title{font-family:"DM Sans",Arial,sans-serif;font-size:clamp(52px,8.1vw,124px);font-weight:400;letter-spacing:-.055em;line-height:1.12;margin:0;max-width:none}
+.contact .contact-title>span{display:block}
+.contact .contact-title .contact-first-line{display:flex;align-items:center;gap:.33em;white-space:nowrap}
+.contact-avatar{display:block;width:.98em;height:.98em;object-fit:cover;object-position:50% 22%;border-radius:50%;flex:none}
+.contact-arrow{position:absolute;right:0;bottom:13%;width:clamp(21px,3.2vw,42px);height:auto}
+.contact-action{position:relative;display:flex;justify-content:flex-end;align-items:center;height:clamp(170px,21vw,270px);padding-right:10%}
+.contact-action:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #505155}
+.contact .contact-cta{position:relative;width:clamp(145px,17vw,220px);height:clamp(145px,17vw,220px);background:#4555e8;color:#fff;font-size:clamp(16px,1.7vw,23px);font-weight:400;letter-spacing:-.04em;flex-shrink:0}
+.contact .contact-cta:hover{background:#3546d5;transform:scale(1.045)}
+.contact .contact-links{display:flex;gap:12px;flex-wrap:wrap;padding:clamp(34px,4.7vw,65px) 0 clamp(65px,9vw,110px)}
+.contact .contact-links a{display:flex;align-items:center;justify-content:center;min-height:66px;padding:17px 29px;border:1px solid #55565a;border-radius:999px;font-size:clamp(15px,1.65vw,22px);font-weight:400;letter-spacing:-.035em;text-align:center;overflow-wrap:anywhere;transition:background .25s,color .25s,border .25s}
+.contact .contact-links a:hover{background:#4555e8;color:#fff;border-color:#4555e8}
+.contact-label{color:#999a9e;text-transform:uppercase;font-weight:400;letter-spacing:.01em;font-size:11px;line-height:1.4;margin:0 0 17px}
+.contact-socials{padding-bottom:34px}
+.contact-social-links{display:flex;flex-wrap:wrap;gap:12px 20px;font-size:clamp(16px,1.65vw,22px);font-weight:400;letter-spacing:-.035em}
+.contact-social-links a:hover{text-decoration:underline;text-underline-offset:5px}
+.contact .footer-bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-top:1px solid #505155;padding:32px 0 0;font-size:inherit;color:#fff;flex-wrap:nowrap}
+.contact-value{display:block;margin:0;font-weight:400;font-size:clamp(16px,1.65vw,22px);letter-spacing:-.04em;line-height:1.4;white-space:nowrap}
+.contact-clock{text-align:left}
+.contact a:focus-visible{outline:2px solid white;outline-offset:5px}
+@media(max-width:700px){
+.contact{padding:clamp(84px,26vw,130px) 5vw 35px}
+.contact-heading{padding-right:20px}
+.contact .contact-title{font-size:clamp(34px,11vw,75px);line-height:1.1}
+.contact-arrow{width:21px;bottom:12%}
+.contact-action{height:38vw;padding-right:8%}
+.contact .contact-cta{width:35.5vw;height:35.5vw;font-size:clamp(14px,4vw,21px)}
+.contact .contact-links{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:13vw 0 17.8vw}
+.contact .contact-links a{min-height:16.8vw;padding:14px 8px;font-size:clamp(13px,3.85vw,22px);border-color:#55565a}
+.contact-socials{padding-bottom:8vw}
+.contact-label{font-size:clamp(10px,2.45vw,14px);margin-bottom:4.2vw}
+.contact-social-links{gap:12px 19px;font-size:clamp(15px,3.85vw,22px)}
+.contact .footer-bottom{padding-top:8vw;gap:8px}
+.contact-value{font-size:clamp(14px,3.85vw,22px)}
+}
+
 </style>
 </head>
 <body>
@@ -524,16 +565,27 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
   <p class="section-kicker">A little about me</p>
   <div class="about-grid"><h2 id="aboutTitle" class="fade">Curiosity.<br>Craft.<br>Delivery.</h2><div class="fade"><p>I'm Fahim, a developer based in Bangladesh, working on business websites, ecommerce and web applications. I enjoy combining thoughtful interfaces with the engineering that makes them useful, fast and maintainable.</p><p>My work spans client websites, e-commerce, learning projects and chat interfaces. I collaborate remotely and care about clear communication, honest expectations and getting the details right.</p><p>Preparing to study Computational Science and AI in Finland in 2027.</p><div class="cv-actions" aria-label="Curriculum vitae"><a class="cv-link cv-view" href="/assets/Fahim_Sikder_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Fahim Sikder CV as a PDF">View CV ↗</a><a class="cv-link cv-download" href="/assets/Fahim_Sikder_CV.pdf" download="Fahim_Sikder_CV.pdf" aria-label="Download Fahim Sikder CV as a PDF">Download CV ↓</a></div><div class="skill-showcase" aria-label="Development toolkit"><section class="skill-category"><h3>Core toolkit</h3><div class="skill-grid"><span class="tech-pill">JavaScript</span><span class="tech-pill">HTML &amp; CSS</span><span class="tech-pill">React</span><span class="tech-pill">Next.js</span><span class="tech-pill">WordPress</span><span class="tech-pill">Supabase</span><span class="tech-pill">Cloudflare</span><span class="tech-pill">Git &amp; GitHub</span></div></section><section class="skill-category"><h3>Additional experience</h3><div class="skill-grid"><span class="tech-pill">Python</span><span class="tech-pill">SQL</span><span class="tech-pill">C</span><span class="tech-pill">C++</span><span class="tech-pill">C#</span><span class="tech-pill">SEO</span></div></section></div><div class="about-links"><a class="social-label" href="https://github.com/Fahimxbd" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" class="tech-icon github-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><g fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M64 5.103c-33.347 0-60.388 27.035-60.388 60.388 0 26.682 17.303 49.317 41.297 57.303 3.017.56 4.125-1.31 4.125-2.905 0-1.44-.056-6.197-.082-11.243-16.8 3.653-20.345-7.125-20.345-7.125-2.747-6.98-6.705-8.836-6.705-8.836-5.48-3.748.413-3.67.413-3.67 6.063.425 9.257 6.223 9.257 6.223 5.386 9.23 14.127 6.562 17.573 5.02.542-3.903 2.107-6.568 3.834-8.076-13.413-1.525-27.514-6.704-27.514-29.843 0-6.593 2.36-11.98 6.223-16.21-.628-1.52-2.695-7.662.584-15.98 0 0 5.07-1.623 16.61 6.19C53.7 35 58.867 34.327 64 34.304c5.13.023 10.3.694 15.127 2.033 11.526-7.813 16.59-6.19 16.59-6.19 3.287 8.317 1.22 14.46.593 15.98 3.872 4.23 6.215 9.617 6.215 16.21 0 23.194-14.127 28.3-27.574 29.796 2.167 1.874 4.097 5.55 4.097 11.183 0 8.08-.07 14.583-.07 16.572 0 1.607 1.088 3.49 4.148 2.897 23.98-7.994 41.263-30.622 41.263-57.294C124.388 32.14 97.35 5.104 64 5.104z"/><path d="M26.484 91.806c-.133.3-.605.39-1.035.185-.44-.196-.685-.605-.543-.906.13-.31.603-.395 1.04-.188.44.197.69.61.537.91zm2.446 2.729c-.287.267-.85.143-1.232-.28-.396-.42-.47-.983-.177-1.254.298-.266.844-.14 1.24.28.394.426.472.984.17 1.255zM31.312 98.012c-.37.258-.976.017-1.35-.52-.37-.538-.37-1.183.01-1.44.373-.258.97-.025 1.35.507.368.545.368 1.19-.01 1.452zm3.261 3.361c-.33.365-1.036.267-1.552-.23-.527-.487-.674-1.18-.343-1.544.336-.366 1.045-.264 1.564.23.527.486.686 1.18.333 1.543zm4.5 1.951c-.147.473-.825.688-1.51.486-.683-.207-1.13-.76-.99-1.238.14-.477.823-.7 1.512-.485.683.206 1.13.756.988 1.237zm4.943.361c.017.498-.563.91-1.28.92-.723.017-1.308-.387-1.315-.877 0-.503.568-.91 1.29-.924.717-.013 1.306.387 1.306.88zm4.598-.782c.086.485-.413.984-1.126 1.117-.7.13-1.35-.172-1.44-.653-.086-.498.422-.997 1.122-1.126.714-.123 1.354.17 1.444.663zm0 0"/></g></svg><span>Explore GitHub ↗</span></a><a class="social-label" href="https://www.linkedin.com/in/callmefahim59/" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.94v5.666H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.6 0 4.265 2.37 4.265 5.455v6.286zM5.337 7.433a2.06 2.06 0 1 1 0-4.119 2.06 2.06 0 0 1 0 4.119zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg> LinkedIn ↗</a></div></div></div>
 </section>
-<section class="contact" id="contact" aria-labelledby="contactTitle">
-  <p class="section-kicker">Have something in mind?</p>
-  <div class="contact-row"><h2 class="contact-title" id="contactTitle">Let's work<span>together.</span></h2><a class="circle-link contact-cta" href="mailto:fahim.sikder.web@gmail.com?subject=Project%20inquiry%20for%20Fahim" aria-label="Email Fahim about a project">Get in touch ↗</a></div>
-  <div class="contact-links">
-<a class="social-label" href="mailto:fahim.sikder.web@gmail.com"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.2" width="18.4" height="13.6" rx="2.1"/><path d="m3.7 7.1 8.3 6 8.3-6"/></svg> <span>fahim.sikder.web@gmail.com</span></a>
-<a class="social-label" href="https://wa.me/8801614946557?text=Hi%20Fahim%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer"><svg class="social-icon whatsapp-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> <span>WhatsApp ↗</span></a>
-<a class="social-label" href="https://www.linkedin.com/in/callmefahim59/" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.94v5.666H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.6 0 4.265 2.37 4.265 5.455v6.286zM5.337 7.433a2.06 2.06 0 1 1 0-4.119 2.06 2.06 0 0 1 0 4.119zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg> <span>LinkedIn ↗</span></a>
-</div>
-  <div class="footer-bottom"><span>© 2026 Fahim Sikder. Independently built with care.</span><span><a class="social-label" href="https://github.com/Fahimxbd" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" class="tech-icon github-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><g fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M64 5.103c-33.347 0-60.388 27.035-60.388 60.388 0 26.682 17.303 49.317 41.297 57.303 3.017.56 4.125-1.31 4.125-2.905 0-1.44-.056-6.197-.082-11.243-16.8 3.653-20.345-7.125-20.345-7.125-2.747-6.98-6.705-8.836-6.705-8.836-5.48-3.748.413-3.67.413-3.67 6.063.425 9.257 6.223 9.257 6.223 5.386 9.23 14.127 6.562 17.573 5.02.542-3.903 2.107-6.568 3.834-8.076-13.413-1.525-27.514-6.704-27.514-29.843 0-6.593 2.36-11.98 6.223-16.21-.628-1.52-2.695-7.662.584-15.98 0 0 5.07-1.623 16.61 6.19C53.7 35 58.867 34.327 64 34.304c5.13.023 10.3.694 15.127 2.033 11.526-7.813 16.59-6.19 16.59-6.19 3.287 8.317 1.22 14.46.593 15.98 3.872 4.23 6.215 9.617 6.215 16.21 0 23.194-14.127 28.3-27.574 29.796 2.167 1.874 4.097 5.55 4.097 11.183 0 8.08-.07 14.583-.07 16.572 0 1.607 1.088 3.49 4.148 2.897 23.98-7.994 41.263-30.622 41.263-57.294C124.388 32.14 97.35 5.104 64 5.104z"/><path d="M26.484 91.806c-.133.3-.605.39-1.035.185-.44-.196-.685-.605-.543-.906.13-.31.603-.395 1.04-.188.44.197.69.61.537.91zm2.446 2.729c-.287.267-.85.143-1.232-.28-.396-.42-.47-.983-.177-1.254.298-.266.844-.14 1.24.28.394.426.472.984.17 1.255zM31.312 98.012c-.37.258-.976.017-1.35-.52-.37-.538-.37-1.183.01-1.44.373-.258.97-.025 1.35.507.368.545.368 1.19-.01 1.452zm3.261 3.361c-.33.365-1.036.267-1.552-.23-.527-.487-.674-1.18-.343-1.544.336-.366 1.045-.264 1.564.23.527.486.686 1.18.333 1.543zm4.5 1.951c-.147.473-.825.688-1.51.486-.683-.207-1.13-.76-.99-1.238.14-.477.823-.7 1.512-.485.683.206 1.13.756.988 1.237zm4.943.361c.017.498-.563.91-1.28.92-.723.017-1.308-.387-1.315-.877 0-.503.568-.91 1.29-.924.717-.013 1.306.387 1.306.88zm4.598-.782c.086.485-.413.984-1.126 1.117-.7.13-1.35-.172-1.44-.653-.086-.498.422-.997 1.122-1.126.714-.123 1.354.17 1.444.663zm0 0"/></g></svg><span>GitHub ↗</span></a> &nbsp; · &nbsp; <a class="social-label" href="https://www.linkedin.com/in/callmefahim59/" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.94v5.666H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.6 0 4.265 2.37 4.265 5.455v6.286zM5.337 7.433a2.06 2.06 0 1 1 0-4.119 2.06 2.06 0 0 1 0 4.119zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg> LinkedIn ↗</a> &nbsp; · &nbsp; <a href="#top">Back to top ↑</a></span></div>
-</section>
+<footer class="contact" id="contact" aria-labelledby="contactTitle">
+  <div class="contact-inner">
+    <div class="contact-heading">
+      <h2 class="contact-title" id="contactTitle"><span class="contact-first-line"><img class="contact-avatar" src="/assets/fahim-hero-hd.png" alt="" width="96" height="96" loading="lazy" decoding="async">Let’s work</span><span>together</span></h2>
+      <svg class="contact-arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M26 6 6 26M6 10v16h16"/></svg>
+    </div>
+    <div class="contact-action"><a class="circle-link contact-cta" href="mailto:fahim.sikder.web@gmail.com?subject=Project%20inquiry%20for%20Fahim" aria-label="Email Fahim about a project">Get in touch</a></div>
+    <div class="contact-links">
+      <a href="mailto:fahim.sikder.web@gmail.com">fahim.sikder.web@gmail.com</a>
+      <a href="tel:+8801614946557">+880 1614-946557</a>
+    </div>
+    <div class="contact-socials">
+      <p class="contact-label">Socials</p>
+      <div class="contact-social-links"><a href="https://github.com/Fahimxbd" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://wa.me/8801614946557" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="https://www.linkedin.com/in/callmefahim59/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    </div>
+    <div class="footer-bottom">
+      <div><p class="contact-label">Version</p><p class="contact-value">2026 © Edition</p></div>
+      <div class="contact-clock"><p class="contact-label">Local time</p><time class="contact-value" id="footerLocalTime">Dhaka · GMT+6</time></div>
+    </div>
+  </div>
+</footer>
 </main>
 
 <dialog id="servicesDialog" class="pricing-dialog" aria-labelledby="pricingTitle" aria-describedby="pricingIntro">
@@ -692,6 +744,15 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
       else if(next){event.preventDefault();var target=(i+next+tabs.length)%tabs.length;activate(target);tabs[target].focus();}
     });
   });
+})();
+</script>
+<script>
+(function(){
+  var clock=document.getElementById('footerLocalTime');
+  if(!clock)return;
+  var formatter=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit',hour12:true});
+  function tick(){var now=new Date();clock.textContent=formatter.format(now)+' GMT+6';clock.dateTime=now.toISOString()}
+  tick();setInterval(tick,1000*15);
 })();
 </script>
 </body>
