@@ -640,35 +640,23 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
    localHour>=12 && localHour<17?'Good Afternoon':
    localHour>=17 && localHour<21?'Good Evening':'Good Night';
  var greetings=[
-   ['India','नमस्ते','Namaste / Hello'],
-   ['China','你好','Ni Hao'],
-   ['USA','Hi / Hello','Hi / Hello'],
-   ['Indonesia','Halo','Halo'],
-   ['Pakistan','ہیلو / السلام علیکم','Hello / Assalamu Alaikum'],
-   ['Nigeria','Hi / Hello','Hi / Hello'],
-   ['Russia','Привет','Privet'],
-   ['Mexico','Hola','Hola'],
-   ['Japan','こんにちは','Konnichiwa'],
-   ['Ethiopia','ሰላም','Selam'],
-   ['Philippines','Kamusta / Hello','Kamusta / Hello'],
-   ['Egypt','مرحبا','Marhaba'],
-   ['Vietnam','Xin chào','Xin Chao'],
-   ['DR Congo','Salut / Bonjour','Salut / Bonjour'],
-   ['Turkey','Merhaba','Merhaba'],
-   ['Iran','سلام','Salam'],
-   ['Germany','Hallo','Hallo'],
-   ['Thailand','สวัสดี','Sawasdee'],
-   ['UK','Hi / Hello','Hi / Hello'],
-   ['Finland','Hei / Moi','Hei / Moi'],
-   ['France','Bonjour','Bonjour'],
-   ['Brazil','Oi','Oi']
+   ["USA / UK","Hello","Hello"],
+   ["Bangladesh","স্বাগতম","Welcome"],
+   ["Italy","Ciao","Hello"],
+   ["Finland","Hei","Hello"],
+   ["Germany","Hallo","Hello"],
+   ["France","Bonjour","Hello"],
+   ["Spain","Hola","Hello"],
+   ["India","नमस्ते","Namaste"],
+   ["China","你好","Ni Hao"],
+   ["Japan","こんにちは","Konnichiwa"]
  ];
  var greetingWord=document.getElementById('greetingWord'),greetingCountry=document.getElementById('greetingCountry');
  if(greetingWord && greetingCountry && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
    greetingWord.textContent=timeGreeting;
    greetingCountry.textContent='Welcome';
    document.documentElement.classList.add('greeting-active');
-   var firstDelay=550,stepDelay=125;
+   var firstDelay=400,stepDelay=150;
    greetings.forEach(function(entry,i){
      setTimeout(function(){
        greetingWord.textContent=entry[1];
