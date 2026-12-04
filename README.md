@@ -15,7 +15,7 @@ Cyber / terminal-inspired personal portfolio for **Fahim Sikder**.
 - Compact project list instead of oversized project cards
 - Hacker/developer visual language without making false security credentials
 - Mobile-first responsive layout
-- Featured projects: HeyProma, Exam Center BD, Taskora, Neferiq, CinemaMaddy, Oronno Nogor
+- Featured projects: HeyProma, Exam Center BD, Taskora, CinemaMaddy, Oronno Nogor
 
 ## Deployment
 GitHub Pages serves the custom domain from the `main` branch using `CNAME`.

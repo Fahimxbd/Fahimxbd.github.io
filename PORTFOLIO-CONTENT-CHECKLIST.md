@@ -1,6 +1,6 @@
 # Portfolio content checklist
 
-The existing design, portrait, tabs, navigation, contact methods and CV links are retained.
+The existing design, portrait, navigation, contact methods and CV links are retained.
 The user reports approximately 200 projects/client tasks and confirms experience from 2021 to present. The combined task count is not presented as 200 complete websites. All public placeholders, empty screenshot slots, unfilled testimonials and the unbuilt LLM card have now been removed at the user’s request.
 
 ## Headline options
@@ -27,12 +27,6 @@ Which are Daily use, and which are Familiar? JavaScript, Python, PHP, C, C++, C#
 
 Configure, deploy and verify each destination before replacing its existing link. These are proposed URLs, not active links.
 
-- [ ] https://nobin-mart.fahimsikder59595.workers.dev/ → https://nobin-mart.fahimsikderai.com/
-- [ ] https://cosmo200-the-universe-in-200-objects.fahimprivateuser-d8a.workers.dev/ → https://cosmo200.fahimsikderai.com/
-- [ ] https://careerpilot-ai.fahimprivateuser-d8a.workers.dev/ → https://careerpilot.fahimsikderai.com/
-- [ ] https://finpilot.fahimprivateuser-d8a.workers.dev/ → https://finpilot.fahimsikderai.com/
-- [ ] https://grade-calculator-in-c.fahimprivateuser-d8a.workers.dev/ → https://grades.fahimsikderai.com/
-- [ ] https://income-credit-loan.fahimprivateuser-d8a.workers.dev/ → https://credit.fahimsikderai.com/
 
 ## Editorial backlog (not displayed on the website)
 
@@ -56,17 +50,6 @@ Configure, deploy and verify each destination before replacing its existing link
 - [ ] [FILL: Oronno Nogor personal contribution and scope]
 - [ ] [FILL: Oronno Nogor verified result and evidence]
 - [ ] [FILL: Oronno Nogor approved project screenshot]
-- [ ] [FILL: Nobin Mart client problem]
-- [ ] [FILL: Nobin Mart verified stack]
-- [ ] [FILL: Nobin Mart personal contribution and scope]
-- [ ] [FILL: Nobin Mart verified result and evidence]
-- [ ] [FILL: Nobin Mart approved project screenshot]
-- [ ] [FILL: Neferiq client problem]
-- [ ] [FILL: Neferiq delivered features]
-- [ ] [FILL: Neferiq verified stack]
-- [ ] [FILL: Neferiq personal contribution and scope]
-- [ ] [FILL: Neferiq verified result and evidence]
-- [ ] [FILL: Neferiq approved project screenshot]
 - [ ] [FILL: HeyProma client problem]
 - [ ] [FILL: HeyProma deployed framework, model/API provider and authentication stack]
 - [ ] [FILL: HeyProma personal contribution and scope]

@@ -16,7 +16,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 8487 >>
+<< /Length 8377 >>
 stream
 1 1 1 rg 0 0 595.28 841.89 re f
 0.105 0.117 0.148 rg 0 757 595.28 84 re f
@@ -74,16 +74,16 @@ stream
 0.200 0.220 0.267 rg BT /F1 8.4 Tf 1 0 0 1 254.0 534.5 Tm (- Basic on-page SEO, metadata, analytics setup and straightforward content) Tj ET
 0.200 0.220 0.267 rg BT /F1 8.4 Tf 1 0 0 1 254.0 523.0 Tm (structure.) Tj ET
 0.114 0.212 0.427 rg BT /F2 9.2 Tf 1 0 0 1 254.0 499.5 Tm (SELECTED WEB PROJECTS) Tj ET
-0.114 0.161 0.251 rg BT /F2 8.4 Tf 1 0 0 1 254.0 482.5 Tm (Neferiq - International Friendship Platform | Next.js | Supabase) Tj ET
-0.200 0.220 0.267 rg BT /F1 8.3 Tf 1 0 0 1 254.0 470.8 Tm (www.neferiq.com Founded and developed a letter-first social platform with account) Tj ET
-0.200 0.220 0.267 rg BT /F1 8.3 Tf 1 0 0 1 254.0 459.5 Tm (creation, profile onboarding, public letters, user discovery, private messaging and) Tj ET
-0.200 0.220 0.267 rg BT /F1 8.3 Tf 1 0 0 1 254.0 448.2 Tm (moderation workflows.) Tj ET
+0.114 0.161 0.251 rg BT /F2 8.4 Tf 1 0 0 1 254.0 482.5 Tm (Lucky Nail Ferrara | Website & Appointment Booking) Tj ET
+0.200 0.220 0.267 rg BT /F1 8.3 Tf 1 0 0 1 254.0 470.8 Tm (luckynailferrara.com Mobile-friendly salon website with service pages,) Tj ET
+0.200 0.220 0.267 rg BT /F1 8.3 Tf 1 0 0 1 254.0 459.5 Tm (online appointment calendar, booking workflows and an appointment) Tj ET
+0.200 0.220 0.267 rg BT /F1 8.3 Tf 1 0 0 1 254.0 448.2 Tm (management dashboard.) Tj ET
 0.114 0.161 0.251 rg BT /F2 8.4 Tf 1 0 0 1 254.0 429.9 Tm (International Youth Tech Olympiad | JavaScript | Firebase) Tj ET
 0.200 0.220 0.267 rg BT /F1 8.3 Tf 1 0 0 1 254.0 418.2 Tm (iyto.online Developed registration, login, dashboard and olympiad workflows using) Tj ET
 0.200 0.220 0.267 rg BT /F1 8.3 Tf 1 0 0 1 254.0 406.9 Tm (Firebase Authentication, Firestore and a responsive frontend.) Tj ET
-0.114 0.161 0.251 rg BT /F2 8.4 Tf 1 0 0 1 254.0 388.6 Tm (Personal Portfolio Website | HTML | JavaScript | GitHub API) Tj ET
-0.200 0.220 0.267 rg BT /F1 8.3 Tf 1 0 0 1 254.0 376.9 Tm (fahimsikderai.com Designed and deployed a responsive portfolio with live) Tj ET
-0.200 0.220 0.267 rg BT /F1 8.3 Tf 1 0 0 1 254.0 365.6 Tm (repository cards, dark/light mode, SEO metadata and a working contact form.) Tj ET
+0.114 0.161 0.251 rg BT /F2 8.4 Tf 1 0 0 1 254.0 388.6 Tm (Sheikh Seeds | E-commerce Website) Tj ET
+0.200 0.220 0.267 rg BT /F1 8.3 Tf 1 0 0 1 254.0 376.9 Tm (sheikhseeds.com Product browsing, administration tools and media) Tj ET
+0.200 0.220 0.267 rg BT /F1 8.3 Tf 1 0 0 1 254.0 365.6 Tm (delivery improvements using Cloudflare R2.) Tj ET
 0.114 0.212 0.427 rg BT /F2 9.2 Tf 1 0 0 1 254.0 344.3 Tm (EXPERIENCE) Tj ET
 0.200 0.220 0.267 rg BT /F2 8.2 Tf 1 0 0 1 254.0 327.3 Tm (Independent Web Designer, Developer and SEO Practitioner | 2025 - Present) Tj ET
 0.200 0.220 0.267 rg BT /F1 8.2 Tf 1 0 0 1 254.0 310.3 Tm (- Build and deploy responsive websites, landing pages and portfolio sites for) Tj ET
@@ -114,5 +114,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-9000
+8890
 %%EOF
