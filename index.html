@@ -716,7 +716,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
     var workBounds=document.getElementById('work').getBoundingClientRect();
     h.classList.toggle('work-header',window.scrollY>80&&workBounds.top<130&&workBounds.bottom>58);
     var active=navLinks[0],threshold=window.innerHeight*.45;
-    navLinks.forEach(function(a){var section=document.querySelector(a.getAttribute('href'));if(section&&section.getBoundingClientRect().top<=threshold)active=a});
+    navLinks.forEach(function(a){var href=a.getAttribute('href');if(!href||href.charAt(0)!=='#')return;var section=document.querySelector(href);if(section&&section.getBoundingClientRect().top<=threshold)active=a});
     navLinks.forEach(function(a){if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
   }
   window.addEventListener('scroll',syncNav,{passive:true});window.addEventListener('resize',syncNav);syncNav();
