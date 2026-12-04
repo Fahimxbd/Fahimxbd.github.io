@@ -16,7 +16,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 8657 >>
+<< /Length 8487 >>
 stream
 1 1 1 rg 0 0 595.28 841.89 re f
 0.105 0.117 0.148 rg 0 757 595.28 84 re f
@@ -57,7 +57,7 @@ stream
 0.114 0.212 0.427 rg BT /F2 9.2 Tf 1 0 0 1 44.0 272.0 Tm (AVAILABILITY) Tj ET
 0.200 0.220 0.267 rg BT /F1 8.2 Tf 1 0 0 1 44.0 255.0 Tm (Freelance, part-time, hourly contract and) Tj ET
 0.200 0.220 0.267 rg BT /F1 8.2 Tf 1 0 0 1 44.0 243.0 Tm (remote projects) Tj ET
-0.200 0.220 0.267 rg BT /F1 8.2 Tf 1 0 0 1 44.0 224.0 Tm (English \(fluent\), Bengali \(native\), Finnish) Tj ET
+0.200 0.220 0.267 rg BT /F1 8.2 Tf 1 0 0 1 44.0 224.0 Tm (English \(fluent\), Bengali \(native\)) Tj ET
 0.200 0.220 0.267 rg BT /F1 8.2 Tf 1 0 0 1 44.0 212.0 Tm (\(beginner\)) Tj ET
 0.114 0.212 0.427 rg BT /F2 9.2 Tf 1 0 0 1 254.0 716.0 Tm (CLIENT PROFILE) Tj ET
 0.200 0.220 0.267 rg BT /F1 8.7 Tf 1 0 0 1 254.0 699.0 Tm (Freelance web designer and developer focused on building clean,) Tj ET
@@ -96,9 +96,8 @@ stream
 0.200 0.220 0.267 rg BT /F1 8.2 Tf 1 0 0 1 254.0 212.3 Tm (01 Discover - Goals, pages and content | 02 Design - Layout and mobile experience |) Tj ET
 0.200 0.220 0.267 rg BT /F1 8.2 Tf 1 0 0 1 254.0 201.3 Tm (03 Build - Development and revisions | 04 Launch - Domain, testing and handover) Tj ET
 0.114 0.212 0.427 rg BT /F2 9.2 Tf 1 0 0 1 254.0 181.3 Tm (EDUCATION) Tj ET
-0.200 0.220 0.267 rg BT /F1 8.1 Tf 1 0 0 1 254.0 164.3 Tm (LUT University, Finland - Admitted Student | Computational Science and Artificial) Tj ET
-0.200 0.220 0.267 rg BT /F1 8.1 Tf 1 0 0 1 254.0 153.3 Tm (Intelligence HSC, Science - Gazipur Metropolitan College | GPA 5.00/5.00 | 2024 Need) Tj ET
-0.200 0.220 0.267 rg BT /F1 8.1 Tf 1 0 0 1 254.0 142.3 Tm (a website for your business or personal brand?) Tj ET
+0.200 0.220 0.267 rg BT /F1 8.1 Tf 1 0 0 1 254.0 164.3 Tm (HSC, Science - Gazipur Metropolitan College | GPA 5.00/5.00 | 2024) Tj ET
+0.200 0.220 0.267 rg BT /F1 8.1 Tf 1 0 0 1 254.0 153.3 Tm (Need a website for your business or personal brand?) Tj ET
 .82 .83 .86 RG 0.7 w 41 29 m 554 29 l S
 0.376 0.400 0.443 rg BT /F1 7.5 Tf 1 0 0 1 41.0 17.0 Tm (Fahim Sikder | fahimsikderai.com | Client-Focused Web Design Profile) Tj ET
 endstream
@@ -115,5 +114,5 @@ xref
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-9170
+9000
 %%EOF

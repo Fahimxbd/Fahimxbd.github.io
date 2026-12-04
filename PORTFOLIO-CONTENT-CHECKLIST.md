@@ -84,7 +84,6 @@ Configure, deploy and verify each destination before replacing its existing link
 - [ ] [FILL: review 3 exact client quote, approved for publication]
 - [ ] [FILL: review 3 client name and role]
 - [ ] [FILL: review 3 original source URL]
-- [ ] [FILL: "Applying to LUT University, 2027 intake" OR "Admitted to LUT University, 2027 intake"]
 - [ ] [FILL: confirmed daily-use languages and tools]
 - [ ] [FILL: confirmed familiar languages and tools]
 
