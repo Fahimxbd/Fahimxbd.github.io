@@ -533,6 +533,20 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 @media(max-width:900px){.testimonials-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.testimonials-grid{grid-template-columns:1fr}}
 </style>
+<style>
+/* Continuous testimonials carousel — original card styles retained. */
+.testimonial-slider.is-ready .testimonial-viewport{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:auto;touch-action:pan-x pan-y;mask-image:linear-gradient(90deg,transparent,#000 9px,#000 calc(100% - 9px),transparent)}
+.testimonial-slider.is-ready .testimonial-viewport::-webkit-scrollbar{display:none}
+.testimonial-slider.is-ready .testimonial-track{display:flex;align-items:stretch;gap:18px;width:max-content}
+.testimonial-slider.is-ready .testimonials-grid{display:flex;align-items:stretch;gap:18px;margin-top:24px;width:max-content}
+.testimonial-slider.is-ready .testimonial-card{flex:0 0 var(--testimonial-card-width);width:var(--testimonial-card-width);box-sizing:border-box}
+.testimonial-controls{margin-top:16px;text-align:right}
+.testimonial-controls[hidden]{display:none}
+.testimonial-toggle{font:inherit;font-size:13px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer}
+.testimonial-toggle:hover,.testimonial-toggle:focus-visible{color:var(--ink);border-color:var(--muted)}
+.testimonial-viewport:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.testimonial-slider.is-ready .testimonial-viewport{mask-image:none;scrollbar-width:thin}.testimonial-slider.is-ready .testimonial-viewport::-webkit-scrollbar{display:block}.testimonial-slider .testimonial-copy{display:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -597,12 +611,17 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 <section class="section testimonials" id="testimonials" aria-labelledby="testimonialsTitle">
 <h2 class="section-heading" id="testimonialsTitle">What my clients say<span style="color:#96999d">.</span></h2>
 <p class="testimonials-intro">Client testimonials from around the world.</p>
-<div class="testimonials-grid"><figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>Fahim did a great job building a website for my salon. I can now receive appointments directly through the website, and it ranks number one on Google.</blockquote><figcaption><strong>Jessy</strong><span>🇮🇹 Italy</span></figcaption></figure>
+<div class="testimonial-slider" data-testimonial-slider>
+  <div class="testimonial-viewport" tabindex="0" role="region" aria-label="Client testimonials, scroll horizontally">
+    <div class="testimonial-track"><div class="testimonials-grid"><figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>I had forgotten the password and email address associated with my Facebook account. I was worried because it contained important information, but Fahim successfully helped me recover my account.</blockquote><figcaption><strong>Aino</strong><span>🇫🇮 Finland</span></figcaption></figure>
+<figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>Fahim did a great job building a website for my salon. I can now receive appointments directly through the website, and it ranks number one on Google.</blockquote><figcaption><strong>Jessy</strong><span>🇮🇹 Italy</span></figcaption></figure>
 <figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>I built a website using vibe coding but wasn't sure how to move forward. Fahim guided me, manually modified the code, and deployed my website on Cloudflare. My e-commerce business now generates nearly $5,000 per month.</blockquote><figcaption><strong>Bayzid</strong><span>🇧🇩 Bangladesh</span></figcaption></figure>
 <figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>I previously paid several developers, but none built the website I wanted, and I lost my money. Fahim built my website according to my requirements and only accepted payment after completing the work.</blockquote><figcaption><strong>Riyad</strong><span>🇧🇩 Bangladesh</span></figcaption></figure>
-<figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>I had forgotten the password and email address associated with my Facebook account. I was worried because it contained important information, but Fahim successfully helped me recover my account.</blockquote><figcaption><strong>Aino</strong><span>🇫🇮 Finland</span></figcaption></figure>
 <figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>I needed two e-commerce websites to bring my business online. Fortunately, I found Fahim, and both websites are now up and running. Thank you!</blockquote><figcaption><strong>Mehedi Hasan</strong><span>🇧🇩 Bangladesh</span></figcaption></figure>
-<figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>Fahim did a tremendous job! He helped me recover my Instagram and Gmail accounts when I no longer had access to my passwords. Great work, brother!</blockquote><figcaption><strong>Raphael</strong><span>🇫🇷 France</span></figcaption></figure></div>
+<figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>Fahim did a tremendous job! He helped me recover my Instagram and Gmail accounts when I no longer had access to my passwords. Great work, brother!</blockquote><figcaption><strong>Raphael</strong><span>🇫🇷 France</span></figcaption></figure></div></div>
+  </div>
+  <div class="testimonial-controls" hidden><button type="button" class="testimonial-toggle" aria-label="Pause testimonial animation">Pause <span aria-hidden="true">Ⅱ</span></button></div>
+</div>
 </section>
 <section class="section about" id="about" aria-labelledby="aboutTitle">
   <p class="section-kicker">A little about me</p>
@@ -736,6 +755,48 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
   var formatter=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit',hour12:true});
   function tick(){var now=new Date();clock.textContent=formatter.format(now)+' GMT+6';clock.dateTime=now.toISOString()}
   tick();setInterval(tick,1000*15);
+})();
+</script>
+<script>
+(function(){
+  var slider=document.querySelector('[data-testimonial-slider]');
+  if(!slider)return;
+  var viewport=slider.querySelector('.testimonial-viewport'),track=slider.querySelector('.testimonial-track'),group=slider.querySelector('.testimonials-grid'),controls=slider.querySelector('.testimonial-controls'),toggle=slider.querySelector('.testimonial-toggle');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var copy=group.cloneNode(true);copy.classList.add('testimonial-copy');copy.setAttribute('aria-hidden','true');copy.inert=true;track.appendChild(copy);
+  slider.classList.add('is-ready');
+  var pos=0,cycle=0,last=0,paused=false,hover=false,focused=false,dragging=false,inView=true,holdUntil=performance.now()+1800;
+  function measure(){
+    var count=window.innerWidth<=600?1:window.innerWidth<=900?2:3;
+    var width=viewport.clientWidth;if(!width)return;
+    slider.style.setProperty('--testimonial-card-width',Math.max(1,(width-18*(count-1))/count)+'px');
+    cycle=group.getBoundingClientRect().width+18;
+    pos=viewport.scrollLeft;
+  }
+  function updateControl(){controls.hidden=reduced.matches;toggle.innerHTML=paused?'Play <span aria-hidden="true">▶</span>':'Pause <span aria-hidden="true">Ⅱ</span>';toggle.setAttribute('aria-label',paused?'Play testimonial animation':'Pause testimonial animation')}
+  toggle.addEventListener('click',function(){paused=!paused;holdUntil=performance.now()+300;updateControl()});
+  viewport.addEventListener('mouseenter',function(){if(window.matchMedia('(hover: hover)').matches)hover=true});
+  viewport.addEventListener('mouseleave',function(){hover=false});
+  viewport.addEventListener('focusin',function(){focused=true});
+  viewport.addEventListener('focusout',function(){focused=false});
+  viewport.addEventListener('pointerdown',function(){dragging=true;holdUntil=performance.now()+3500},{passive:true});
+  function endDrag(){if(dragging){dragging=false;holdUntil=performance.now()+3500}}
+  window.addEventListener('pointerup',endDrag,{passive:true});window.addEventListener('pointercancel',endDrag,{passive:true});
+  viewport.addEventListener('wheel',function(){holdUntil=performance.now()+3500},{passive:true});
+  viewport.addEventListener('keydown',function(e){if(['ArrowLeft','ArrowRight','Home','End'].indexOf(e.key)<0)return;e.preventDefault();var step=group.firstElementChild.getBoundingClientRect().width+18;if(e.key==='Home')viewport.scrollLeft=0;else if(e.key==='End')viewport.scrollLeft=group.getBoundingClientRect().width-viewport.clientWidth;else viewport.scrollLeft+=(e.key==='ArrowRight'?step:-step);pos=viewport.scrollLeft;holdUntil=performance.now()+3500});
+  if('ResizeObserver' in window)new ResizeObserver(measure).observe(viewport);else window.addEventListener('resize',measure);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(entries){inView=entries[0].isIntersecting;last=0},{threshold:0.05}).observe(viewport);
+  if(reduced.addEventListener)reduced.addEventListener('change',function(){viewport.scrollLeft=0;pos=0;measure();updateControl()});
+  measure();updateControl();
+  function frame(now){
+    var dt=last?Math.min(now-last,50):0;last=now;
+    if(Math.abs(viewport.scrollLeft-pos)>1.5)pos=viewport.scrollLeft;
+    if(cycle&&!reduced.matches&&!paused&&!hover&&!focused&&!dragging&&inView&&!document.hidden&&now>=holdUntil){
+      pos=(pos+dt*.026)%cycle;viewport.scrollLeft=pos;
+    }else pos=viewport.scrollLeft;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
