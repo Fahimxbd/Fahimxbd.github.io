@@ -1,4 +1,4 @@
-name: Portfolio screenshots and browser audit
+name: Portfolio browser audit
 
 on:
   workflow_dispatch:
@@ -8,8 +8,7 @@ on:
       - '.github/workflows/portfolio-audit.yml'
 
 permissions:
-  contents: write
-  pages: write
+  contents: read
 
 concurrency:
   group: portfolio-audit
@@ -31,71 +30,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/portfolio-audit"
           cd "$RUNNER_TEMP/portfolio-audit"
           npm init -y >/dev/null
-          npm install --no-audit --no-fund playwright@1.51.1 lighthouse@12.4.0 axe-core@4.10.3 sharp@0.33.5
+          npm install --no-audit --no-fund playwright@1.51.1 lighthouse@12.4.0 axe-core@4.10.3
           npx playwright install --with-deps chromium
-      - name: Capture public project screenshots and optimize assets
-        env:
-          AUDIT_ROOT: ${{ github.workspace }}
-        run: |
-          cd "$RUNNER_TEMP/portfolio-audit"
-          cat > capture.cjs <<'JS'
-          const {chromium}=require('playwright');
-          const sharp=require('sharp');
-          const fs=require('node:fs/promises');
-          const path=require('node:path');
-          const root=process.env.AUDIT_ROOT;
-          const output=path.join(root,'assets/projects');
-          (async()=>{
-            await fs.mkdir(output,{recursive:true});
-            const results=[];
-            const browser=await chromium.launch({headless:true});
-            const sites=[
-              ['nail-e-nails','https://nailenailsbeauty.es/'],
-              ['lucky-nail','https://luckynailferrara.com/'],
-              ['sheikh-seeds','https://sheikhseeds.com/']
-            ];
-            try {
-              for(const [name,url] of sites){
-                const context=await browser.newContext({viewport:{width:1280,height:800},deviceScaleFactor:1,ignoreHTTPSErrors:false});
-                try{
-                  const page=await context.newPage();
-                  const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:35000});
-                  if(!response||response.status()>=400)throw new Error('HTTP '+(response?.status()||'no response'));
-                  const expected=new URL(url).hostname.replace(/^www\./,'');
-                  if(new URL(page.url()).hostname.replace(/^www\./,'')!==expected)throw new Error('Unexpected redirect');
-                  await page.waitForLoadState('load',{timeout:12000}).catch(()=>{});
-                  await page.evaluate(()=>document.fonts.ready).catch(()=>{});
-                  await page.waitForTimeout(1500);
-                  const title=await page.title();
-                  const body=await page.locator('body').innerText({timeout:5000});
-                  if(/just a moment|access denied|checking your browser|verify you are human|domain for sale/i.test(title+' '+body.slice(0,1500))||body.trim().length<25)throw new Error('Challenge, parked or empty page');
-                  await page.screenshot({path:path.join(output,name+'.jpg'),type:'jpeg',quality:78,animations:'disabled',timeout:15000});
-                  results.push({project:name,status:'captured',url:page.url(),title});
-                }catch(e){results.push({project:name,status:'not captured',reason:String(e.message).slice(0,300)})}
-                finally{await context.close()}
-              }
-            }finally{await browser.close()}
-            results.push({project:'she-lust',status:'manual review required',reason:'Potential age-sensitive storefront; do not automatically publish unreviewed imagery.'});
-            const assets=[];
-            for(const name of ['fahim-hero-mobile.jpg','fahim-hero-desktop.jpg']){
-              try{
-                const file=path.join(root,'assets',name),old=await fs.readFile(file);
-                const next=await sharp(old).jpeg({quality:85,mozjpeg:true}).toBuffer();
-                if(next.length<old.length)await fs.writeFile(file,next);
-                assets.push({name,before:old.length,after:Math.min(old.length,next.length)});
-              }catch(e){assets.push({name,error:e.message})}
-            }
-            try{
-              const file=path.join(root,'favicon.svg'),old=await fs.readFile(file);
-              const image=await sharp(old).resize(96,96).png({palette:true,colours:256}).toBuffer();
-              const next=Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="Fahim Sikder portrait"><image width="96" height="96" href="data:image/png;base64,'+image.toString('base64')+'"/></svg>\n');
-              if(next.length<old.length)await fs.writeFile(file,next);
-              assets.push({name:'favicon.svg',before:old.length,after:Math.min(old.length,next.length)});
-            }catch(e){assets.push({name:'favicon.svg',error:e.message})}
-            await fs.writeFile(path.join(process.cwd(),'capture-results.json'),JSON.stringify({results,assets},null,2));
-          })().catch(e=>{console.error(e);process.exitCode=1});
-          JS
-          node capture.cjs
       - name: Test mobile, tablet, desktop and accessibility
         env:
           AUDIT_ROOT: ${{ github.workspace }}
@@ -123,22 +59,24 @@ jobs:
                 await page.locator('.hero-actions a[href="#work"]').click();
                 await page.waitForTimeout(800);
                 const rail=page.locator('#clientProjects');
-                await page.locator('[data-carousel-toggle]').click();
                 const start=await rail.evaluate(e=>e.scrollLeft);
-                await page.locator('[data-carousel-next]').click();
+                await rail.evaluate(e=>e.scrollBy({left:e.clientWidth,behavior:'instant'}));
                 await page.waitForTimeout(800);
                 const end=await rail.evaluate(e=>e.scrollLeft);
                 const slider=end>start;
+                const noProjectImages=await rail.locator('img').count()===0;
                 await page.locator('[data-open-pricing]').first().click();
                 const pricing=await page.locator('#servicesDialog').evaluate(e=>e.open);
                 await page.locator('#closePricing').click();
                 const closed=await page.locator('#servicesDialog').evaluate(e=>!e.open);
-                await page.locator('[data-testimonial-toggle]').click();
-                const pause=await page.locator('#testimonialTrack').evaluate(e=>getComputedStyle(e).animationPlayState==='paused');
+                const testimonials=page.locator('.testimonial-viewport');
+                await testimonials.evaluate(e=>e.scrollBy({left:e.clientWidth,behavior:'instant'}));
+                await page.waitForTimeout(800);
+                const testimonialScroll=await testimonials.evaluate(e=>e.scrollLeft>0);
                 await page.addScriptTag({path:axe});
                 const accessibility=await page.evaluate(async()=>{const r=await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}});return r.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))});
                 await page.screenshot({path:name+'-portfolio.png',fullPage:true,animations:'disabled'});
-                results.push({name,width,height,checks:{welcomeMarkup,noPageOverflow:dimensions.scrollWidth<=dimensions.width+1,slider,pricing,closed,testimonialPause:pause},errors,accessibility});
+                results.push({name,width,height,checks:{welcomeMarkup,noPageOverflow:dimensions.scrollWidth<=dimensions.width+1,slider,pricing,closed,testimonialScroll,noProjectImages},errors,accessibility});
               }catch(e){results.push({name,error:e.message,errors})}
               finally{await page.close()}
             }
@@ -173,17 +111,3 @@ jobs:
             ${{ runner.temp }}/portfolio-audit/*-portfolio.png
             ${{ runner.temp }}/portfolio-audit/lighthouse-*.json
           if-no-files-found: warn
-      - name: Commit captured images and optimized assets
-        if: always()
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- favicon.svg assets/fahim-hero-mobile.jpg assets/fahim-hero-desktop.jpg
-          if [ -d assets/projects ]; then git add -- assets/projects; fi
-          if git diff --cached --quiet; then echo "No asset changes"; exit 0; fi
-          git commit -m "Add captured public project previews and optimize portfolio images"
-          git pull --rebase origin main
-          git push origin HEAD:main
-          if ! gh api --method POST repos/${{ github.repository }}/pages/builds; then echo '::warning::Pages build request was not accepted; asset commit is saved but may need a manual Pages rebuild.'; fi
-        env:
-          GH_TOKEN: ${{ github.token }}
