@@ -881,7 +881,7 @@ html.greeting-active .music-launch{visibility:hidden}
 </script>
 <button class="music-launch" id="musicLaunch" type="button" aria-expanded="false" aria-controls="portfolioMusic" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="15" rx="3" ry="2"/></svg> Music</button>
 <aside class="music-panel" id="portfolioMusic" aria-labelledby="musicHeading" hidden>
-  <div class="music-head"><div><h2 id="musicHeading">Music player</h2><small>Audio only · Shuffle · Starts at 0:30</small></div><button type="button" class="music-close" id="musicClose" aria-label="Minimize music player">×</button></div>
+  <div class="music-head"><div><h2 id="musicHeading">Music player</h2><small>Audio only · Shuffle · From the beginning</small></div><button type="button" class="music-close" id="musicClose" aria-label="Minimize music player">×</button></div>
   <input type="file" id="musicFiles" accept="audio/*,.m4a,.mp3,.wav,.ogg,.aac" multiple hidden>
   <button type="button" class="music-choose" id="musicChoose">Choose audio files</button>
   <div class="music-controls" id="musicControls" hidden>
@@ -891,14 +891,24 @@ html.greeting-active .music-launch{visibility:hidden}
     <button type="button" class="music-choose" id="musicShuffle">Shuffle playlist</button>
     <ol class="music-tracklist" id="musicTracks"></ol>
   </div>
-  <p class="music-status" id="musicStatus" role="status" aria-live="polite">Choose audio files from your device. Nothing is uploaded; files remain on your device.</p>
+  <p class="music-status" id="musicStatus" role="status" aria-live="polite">Checking the music library…</p>
 </aside>
 <script>
 (function(){
   'use strict';
   var byId=function(id){return document.getElementById(id)};
   var launch=byId('musicLaunch'),panel=byId('portfolioMusic'),close=byId('musicClose'),input=byId('musicFiles'),audio=byId('musicAudio'),list=byId('musicTracks'),status=byId('musicStatus'),now=byId('musicNow'),count=byId('musicCount'),controls=byId('musicControls');
-  var tracks=[],index=0,seekPending=false,playPending=false,version=0;
+  var tracks=[],index=0,seekPending=false,playPending=false,version=0,autoplayBlocked=false,userPaused=false;
+  var hosted=[
+    ['humnava-mere.m4a','Humnava Mere — Jubin Nautiyal'],
+    ['tera-mera-rishta.m4a','Tera Mera Rishta'],
+    ['love-story.m4a','Love Story — Indila'],
+    ['the-winner-takes-it-all.m4a','The Winner Takes It All — ABBA'],
+    ['a-thousand-years.m4a','A Thousand Years — Christina Perri'],
+    ['aaj-bhi.m4a','Aaj Bhi — Vishal Mishra'],
+    ['bhromor.m4a','Bhromor — Recall'],
+    ['benche-theke-labh-ki-bol.m4a','Benche Theke Labh Ki Bol — Arijit Singh']
+  ];
   var labels=[
     [/humnava/i,'Humnava Mere — Jubin Nautiyal'],[/tera mera rishta/i,'Tera Mera Rishta'],[/indila.*love story/i,'Love Story — Indila'],[/abba.*winner/i,'The Winner Takes It All — ABBA'],[/a thousand years/i,'A Thousand Years — Christina Perri'],[/aaj bhi/i,'Aaj Bhi — Vishal Mishra'],[/bhromor/i,'Bhromor — Recall'],[/benche theke/i,'Benche Theke Labh Ki Bol — Arijit Singh']
   ];
@@ -910,22 +920,20 @@ html.greeting-active .music-launch{visibility:hidden}
     tracks.forEach(function(track,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=String(i+1).padStart(2,'0')+' · '+track.title;b.setAttribute('aria-current',String(i===index));b.addEventListener('click',function(){select(i,true)});li.appendChild(b);list.appendChild(li)});
     count.textContent=(tracks.length?index+1:0)+' / '+tracks.length;now.textContent=tracks.length?tracks[index].title:'';
   }
-  function play(){var token=version;audio.play().catch(function(){if(token===version)say('Press play to listen.')})}
+  function play(){var token=version;audio.muted=false;audio.play().then(function(){if(token===version)autoplayBlocked=false}).catch(function(e){if(token!==version)return;autoplayBlocked=e.name==='NotAllowedError';say(autoplayBlocked?'Tap anywhere to start music with sound.':'Press play to listen.')})}
   function select(i,shouldPlay){
     if(!tracks.length)return;
-    version++;index=(i+tracks.length)%tracks.length;audio.pause();seekPending=true;playPending=shouldPlay;audio.src=tracks[index].url;audio.load();render();say('Ready to start from 0:30.');
+    version++;index=(i+tracks.length)%tracks.length;autoplayBlocked=false;userPaused=false;audio.pause();seekPending=true;playPending=shouldPlay;audio.src=tracks[index].url;audio.load();render();say('Ready to play.');if(shouldPlay)play();
   }
   audio.addEventListener('loadedmetadata',function(){
     if(!seekPending)return;seekPending=false;
-    var target=Number.isFinite(audio.duration)&&audio.duration>30?30:0;
-    if(target){try{audio.currentTime=target}catch(_){}}
-    if(playPending){playPending=false;play()}
+    if(playPending){playPending=false;if(audio.paused&&!autoplayBlocked)play()}
   });
-  audio.addEventListener('play',function(){say('Playing · '+(tracks[index]?tracks[index].title:''))});
-  audio.addEventListener('pause',function(){if(tracks.length&&!seekPending&&!audio.ended)say('Paused')});
+  audio.addEventListener('play',function(){autoplayBlocked=false;userPaused=false;say('Playing · '+(tracks[index]?tracks[index].title:''))});
+  audio.addEventListener('pause',function(){if(tracks.length&&!seekPending&&!audio.ended&&!autoplayBlocked){userPaused=true;say('Paused')}});
   audio.addEventListener('ended',function(){if(tracks.length>1&&index===tracks.length-1){var last=tracks[index];shuffle(tracks);if(tracks[0]===last){var temp=tracks[0];tracks[0]=tracks[1];tracks[1]=temp}select(0,true)}else select(index+1,true)});
   audio.addEventListener('error',function(){seekPending=false;playPending=false;say('This audio could not be played. Choose another track.')});
-  function release(){audio.pause();audio.removeAttribute('src');audio.load();tracks.forEach(function(t){URL.revokeObjectURL(t.url)})}
+  function release(){audio.pause();audio.removeAttribute('src');audio.load();tracks.forEach(function(t){if(t.url.indexOf('blob:')===0)URL.revokeObjectURL(t.url)})}
   input.addEventListener('change',function(){
     var files=Array.from(input.files||[]).filter(function(f){return /^audio\//.test(f.type)||/\.(m4a|mp3|wav|ogg|aac|flac)$/i.test(f.name)});
     if(!files.length)return;
@@ -940,7 +948,26 @@ html.greeting-active .music-launch{visibility:hidden}
   launch.addEventListener('click',open);close.addEventListener('click',minimize);
   panel.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();minimize()}});
   window.addEventListener('pagehide',function(e){if(!e.persisted)release()});
+  function resumeOnGesture(e){
+    if(!autoplayBlocked||userPaused||!tracks.length||!audio.paused)return;
+    if(panel.contains(e.target)||launch.contains(e.target))return;
+    play();
+  }
+  document.addEventListener('click',resumeOnGesture,true);
+  document.addEventListener('keydown',resumeOnGesture,true);
+  async function loadHosted(){
+    var available=await Promise.all(hosted.map(async function(item){
+      var url='/assets/music/'+item[0];
+      try{var r=await fetch(url,{method:'HEAD',cache:'no-cache'});if(r.ok&&!/text\/html/i.test(r.headers.get('content-type')||''))return {title:item[1],url:url}}catch(_){}
+      return null;
+    }));
+    if(tracks.length)return;
+    tracks=shuffle(available.filter(Boolean));
+    if(!tracks.length){say('Music library is not available yet. Choose audio files from your device.');return}
+    controls.hidden=false;select(0,true);
+  }
   launch.hidden=false;
+  loadHosted();
 })();
 </script>
 </body>
