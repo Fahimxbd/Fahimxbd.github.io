@@ -582,7 +582,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .music-launch{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff35;background:#1b1b1e;color:#fff;border-radius:999px;padding:10px 16px;min-height:44px;font:500 13px "DM Sans",Arial,sans-serif;box-shadow:0 4px 20px #0002;cursor:pointer}
 .music-launch svg{width:18px;height:18px;flex:none}
 .music-panel{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:41;width:min(370px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;background:#fafafa;color:#1b1b1e;border:1px solid #d6d6d9;border-radius:18px;box-shadow:0 12px 40px #0003;padding:16px;font:14px/1.5 "DM Sans",Arial,sans-serif}
-.music-panel[hidden],.music-launch[hidden],.music-controls[hidden]{display:none!important}
+.music-panel[hidden],.music-launch[hidden],.music-controls[hidden],.music-choose[hidden]{display:none!important}
 .music-head,.music-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .music-head h2{font-size:16px;font-weight:600;margin:0}.music-head small,.music-status{color:#575960;font-size:12px}
 .music-close,.music-nav button,.music-choose{border:1px solid #d2d2d5;background:#fff;color:#1b1b1e;border-radius:999px;min-height:44px;padding:9px 14px;cursor:pointer;font:inherit}
@@ -932,7 +932,7 @@ html.greeting-active .music-launch{visibility:hidden}
   audio.addEventListener('play',function(){autoplayBlocked=false;userPaused=false;say('Playing · '+(tracks[index]?tracks[index].title:''))});
   audio.addEventListener('pause',function(){if(tracks.length&&!seekPending&&!audio.ended&&!autoplayBlocked){userPaused=true;say('Paused')}});
   audio.addEventListener('ended',function(){if(tracks.length>1&&index===tracks.length-1){var last=tracks[index];shuffle(tracks);if(tracks[0]===last){var temp=tracks[0];tracks[0]=tracks[1];tracks[1]=temp}select(0,true)}else select(index+1,true)});
-  audio.addEventListener('error',function(){seekPending=false;playPending=false;say('This audio could not be played. Choose another track.')});
+  audio.addEventListener('error',function(){seekPending=false;playPending=false;say('This audio could not be played. Choose another track.');byId('musicChoose').hidden=false});
   function release(){audio.pause();audio.removeAttribute('src');audio.load();tracks.forEach(function(t){if(t.url.indexOf('blob:')===0)URL.revokeObjectURL(t.url)})}
   input.addEventListener('change',function(){
     var files=Array.from(input.files||[]).filter(function(f){return /^audio\//.test(f.type)||/\.(m4a|mp3|wav|ogg|aac|flac)$/i.test(f.name)});
@@ -943,7 +943,7 @@ html.greeting-active .music-launch{visibility:hidden}
   byId('musicPrev').addEventListener('click',function(){select(index-1,true)});
   byId('musicNext').addEventListener('click',function(){select(index+1,true)});
   byId('musicShuffle').addEventListener('click',function(){if(!tracks.length)return;shuffle(tracks);select(0,true)});
-  function open(){panel.hidden=false;launch.hidden=true;launch.setAttribute('aria-expanded','true');close.focus({preventScroll:true})}
+  function open(){panel.hidden=false;launch.hidden=true;launch.setAttribute('aria-expanded','true');if(autoplayBlocked&&!userPaused&&audio.paused)play();close.focus({preventScroll:true})}
   function minimize(){panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false');launch.focus({preventScroll:true})}
   launch.addEventListener('click',open);close.addEventListener('click',minimize);
   panel.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();minimize()}});
@@ -955,16 +955,9 @@ html.greeting-active .music-launch{visibility:hidden}
   }
   document.addEventListener('click',resumeOnGesture,true);
   document.addEventListener('keydown',resumeOnGesture,true);
-  async function loadHosted(){
-    var available=await Promise.all(hosted.map(async function(item){
-      var url='/assets/music/'+item[0];
-      try{var r=await fetch(url,{method:'HEAD',cache:'no-cache'});if(r.ok&&!/text\/html/i.test(r.headers.get('content-type')||''))return {title:item[1],url:url}}catch(_){}
-      return null;
-    }));
-    if(tracks.length)return;
-    tracks=shuffle(available.filter(Boolean));
-    if(!tracks.length){say('Music library is not available yet. Choose audio files from your device.');return}
-    controls.hidden=false;select(0,true);
+  function loadHosted(){
+    tracks=shuffle(hosted.map(function(item){return {title:item[1],url:'/assets/music/'+item[0]}}));
+    controls.hidden=false;byId('musicChoose').hidden=true;select(0,true);
   }
   launch.hidden=false;
   loadHosted();
