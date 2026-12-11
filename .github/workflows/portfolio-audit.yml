@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: portfolio-audit
@@ -16,7 +17,7 @@ concurrency:
 
 jobs:
   audit:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -116,7 +117,7 @@ jobs:
               const errors=[];page.on('pageerror',e=>errors.push(e.message));
               try{
                 await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
-                await page.waitForFunction(()=>!document.documentElement.classList.contains('greeting-active'),{timeout:7000});
+                await page.waitForFunction(()=>!document.documentElement.classList.contains('greeting-active'),null,{timeout:7000});
                 const welcomeMarkup=await page.locator('#greetingWord').count()===1;
                 const dimensions=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth}));
                 await page.locator('.hero-actions a[href="#work"]').click();
@@ -155,7 +156,7 @@ jobs:
           JS
           node test.cjs
       - name: Google Lighthouse mobile and desktop
-        if: always()
+        if: success()
         continue-on-error: true
         run: |
           cd "$RUNNER_TEMP/portfolio-audit"
@@ -181,4 +182,8 @@ jobs:
           if [ -d assets/projects ]; then git add -- assets/projects; fi
           if git diff --cached --quiet; then echo "No asset changes"; exit 0; fi
           git commit -m "Add captured public project previews and optimize portfolio images"
+          git pull --rebase origin main
           git push origin HEAD:main
+          if ! gh api --method POST repos/${{ github.repository }}/pages/builds; then echo '::warning::Pages build request was not accepted; asset commit is saved but may need a manual Pages rebuild.'; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
