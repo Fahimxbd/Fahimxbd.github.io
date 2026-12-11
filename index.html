@@ -559,6 +559,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .hero-actions a:first-child{background:white;color:#1b1b1e}.hero-actions a:hover,.hero-motion-toggle:hover{background:#455ce9;color:white}
 .hero-scroll{display:none}.hero-motion-toggle{position:absolute;right:5vw;top:17%;z-index:5;padding:7px 13px;font-size:12px;min-height:36px}
 .hero-marquee-track.is-paused{animation-play-state:paused}
+.hero-motion-toggle[hidden],.carousel-controls[hidden],.motion-button[hidden]{display:none!important}
 #work .featured-projects{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:3px 3px 20px;overscroll-behavior-inline:contain;align-items:stretch}
 #work .featured-project{flex:0 0 calc((100% - 36px)/3);min-width:0;scroll-snap-align:start;border:1px solid #dedee0;border-radius:18px;padding:16px;background:#fafafa;display:flex;flex-direction:column;gap:12px}
 #work .featured-project-title{padding:4px 0 13px;gap:8px}#work .featured-project-title h3{font-size:clamp(23px,3vw,38px);font-weight:500}#work .featured-project-title>span{font-size:22px}
@@ -667,7 +668,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 <section class="section work" id="work" aria-labelledby="workTitle">
   <p class="section-kicker">Selected work / 2026</p>
   <h2 class="section-heading" id="workTitle">Recent client projects<span style="color:#96999d">.</span></h2>
-  <div class="carousel-controls" aria-label="Project slider controls"><button type="button" data-carousel-prev aria-controls="clientProjects" aria-label="Previous project">←</button><button type="button" data-carousel-toggle aria-controls="clientProjects" aria-pressed="false">Pause slides</button><button type="button" data-carousel-next aria-controls="clientProjects" aria-label="Next project">→</button></div>
+  <div class="carousel-controls" aria-label="Project slider controls" hidden><button type="button" data-carousel-prev aria-controls="clientProjects" aria-label="Previous project">←</button><button type="button" data-carousel-toggle aria-controls="clientProjects" aria-pressed="false">Pause slides</button><button type="button" data-carousel-next aria-controls="clientProjects" aria-label="Next project">→</button></div>
   <div class="featured-projects" id="clientProjects" role="region" aria-label="Selected client projects, horizontally scrollable" tabindex="0">
     <article class="featured-project">
       <a class="project-preview" href="https://nailenailsbeauty.es/" target="_blank" rel="noopener noreferrer" aria-label="Visit Nail e Nails Beauty website"><span class="preview-fallback"><strong>Nail e Nails Beauty</strong><span>nailenailsbeauty.es ↗</span></span><img data-project-image="/assets/projects/nail-e-nails.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Nail e Nails Beauty public website screenshot"></a>
@@ -891,6 +892,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
   });
   var rail=document.getElementById('clientProjects'),prev=document.querySelector('[data-carousel-prev]'),next=document.querySelector('[data-carousel-next]'),toggle=document.querySelector('[data-carousel-toggle]');
   if(!rail||!prev||!next||!toggle)return;
+  toggle.closest('.carousel-controls').hidden=false;
   var paused=false,hover=false,focused=false,visible=false;
   function move(dir){var card=rail.querySelector('.featured-project');if(!card)return;var gap=parseFloat(getComputedStyle(rail).columnGap)||0,step=card.getBoundingClientRect().width+gap,max=rail.scrollWidth-rail.clientWidth;if(max<2)return;var target=rail.scrollLeft+dir*step;if(dir>0&&rail.scrollLeft>=max-3)target=0;else if(dir<0&&rail.scrollLeft<=3)target=max;rail.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:reduced.matches?'auto':'smooth'})}
   prev.addEventListener('click',function(){move(-1)});next.addEventListener('click',function(){move(1)});
