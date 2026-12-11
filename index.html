@@ -578,24 +578,22 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 @media(prefers-reduced-motion:reduce){.reveal-ready .fade:not(.visible){opacity:1;transform:none}}
 </style>
 <style>
-/* User-initiated YouTube playlist: no external media requests until opened. */
-.music-launch{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff35;background:#1b1b1e;color:white;border-radius:999px;padding:10px 16px;min-height:44px;font:500 13px "DM Sans",Arial,sans-serif;box-shadow:0 4px 20px #0002;cursor:pointer}
+/* Opt-in audio player; files stay on the listener's device. */
+.music-launch{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff35;background:#1b1b1e;color:#fff;border-radius:999px;padding:10px 16px;min-height:44px;font:500 13px "DM Sans",Arial,sans-serif;box-shadow:0 4px 20px #0002;cursor:pointer}
 .music-launch svg{width:18px;height:18px;flex:none}
-.music-panel{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:41;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;background:#fafafa;color:#1b1b1e;border:1px solid #d6d6d9;border-radius:18px;box-shadow:0 12px 40px #0003;padding:14px;font:14px/1.5 "DM Sans",Arial,sans-serif}
-.music-panel[hidden],.music-launch[hidden]{display:none!important}
+.music-panel{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:41;width:min(370px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;background:#fafafa;color:#1b1b1e;border:1px solid #d6d6d9;border-radius:18px;box-shadow:0 12px 40px #0003;padding:16px;font:14px/1.5 "DM Sans",Arial,sans-serif}
+.music-panel[hidden],.music-launch[hidden],.music-controls[hidden]{display:none!important}
 .music-head,.music-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.music-head h2{font-size:16px;font-weight:600;margin:0}.music-head small{color:#575960;font-size:12px}
-.music-close,.music-nav button{border:1px solid #d2d2d5;background:#fff;color:#1b1b1e;border-radius:999px;min-height:44px;padding:9px 14px;cursor:pointer;font:inherit}
+.music-head h2{font-size:16px;font-weight:600;margin:0}.music-head small,.music-status{color:#575960;font-size:12px}
+.music-close,.music-nav button,.music-choose{border:1px solid #d2d2d5;background:#fff;color:#1b1b1e;border-radius:999px;min-height:44px;padding:9px 14px;cursor:pointer;font:inherit}
 .music-close{min-width:44px;font-size:21px;line-height:1}
-.music-frame{margin:12px 0;overflow:hidden;border-radius:10px;background:#18181b;aspect-ratio:16/9;min-height:200px}
-.music-frame iframe,.music-frame>div{display:block;width:100%;height:100%;min-height:200px;border:0}
+.music-choose{display:block;margin-top:12px;width:100%;text-align:center;font-weight:600}
 .music-nav{margin:8px 0}.music-nav span{font-size:12px;color:#575960}
-.music-tracklist{display:grid;gap:3px;margin:10px 0 0;padding:0;list-style:none}
+.music-tracklist{display:grid;gap:3px;max-height:160px;overflow:auto;margin:10px 0 0;padding:0;list-style:none}
 .music-tracklist button{width:100%;background:transparent;border:1px solid transparent;color:inherit;border-radius:9px;min-height:40px;text-align:left;font:inherit;padding:7px 10px;cursor:pointer}
 .music-tracklist button[aria-current="true"]{background:#eceeff;border-color:#d8dcff;color:#273cc0;font-weight:600}
-.music-status{margin:8px 0 0;font-size:12px;color:#575960}.music-source{display:inline-block;margin-top:7px;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.music-status{margin:10px 0 0}.music-now{font-weight:600;margin:14px 0 8px;overflow-wrap:anywhere}.music-controls audio{display:block;width:100%;height:52px}
 html.greeting-active .music-launch{visibility:hidden}
-@media(max-width:350px){.music-panel{left:8px;width:calc(100vw - 16px);padding:10px}.music-launch{left:8px}}
 </style>
 </head>
 <body>
@@ -881,76 +879,68 @@ html.greeting-active .music-launch{visibility:hidden}
   autoSlide(document.querySelector('.testimonial-viewport'),'.testimonial-card',6500);
 })();
 </script>
-<button class="music-launch" id="musicLaunch" type="button" aria-expanded="false" aria-controls="portfolioMusic" aria-label="Open music playlist" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="15" rx="3" ry="2"/></svg> Music</button>
+<button class="music-launch" id="musicLaunch" type="button" aria-expanded="false" aria-controls="portfolioMusic" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="15" rx="3" ry="2"/></svg> Music</button>
 <aside class="music-panel" id="portfolioMusic" aria-labelledby="musicHeading" hidden>
-  <div class="music-head"><div><h2 id="musicHeading">Music playlist</h2><small>Starts at 0:30 · YouTube</small></div><button type="button" class="music-close" id="musicClose" aria-label="Close music player and stop playback">×</button></div>
-  <div class="music-frame" id="musicFrame"></div>
-  <div class="music-nav"><button id="musicPrev" type="button" aria-label="Previous track">← Previous</button><span id="musicCount">1 / 3</span><button id="musicNext" type="button" aria-label="Next track">Next →</button></div>
-  <ol class="music-tracklist" id="musicTracks"></ol>
-  <p class="music-status" id="musicStatus" role="status" aria-live="polite">Press play in the video to listen.</p>
-  <a class="music-source" id="musicSource" href="https://www.youtube.com/watch?v=8F14wrLVwuo&t=30s" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+  <div class="music-head"><div><h2 id="musicHeading">Music player</h2><small>Audio only · Shuffle · Starts at 0:30</small></div><button type="button" class="music-close" id="musicClose" aria-label="Minimize music player">×</button></div>
+  <input type="file" id="musicFiles" accept="audio/*,.m4a,.mp3,.wav,.ogg,.aac" multiple hidden>
+  <button type="button" class="music-choose" id="musicChoose">Choose audio files</button>
+  <div class="music-controls" id="musicControls" hidden>
+    <p class="music-now" id="musicNow"></p>
+    <audio id="musicAudio" controls preload="metadata" aria-label="Audio playback"></audio>
+    <div class="music-nav"><button id="musicPrev" type="button" aria-label="Previous track">← Previous</button><span id="musicCount">0 / 0</span><button id="musicNext" type="button" aria-label="Next track">Next →</button></div>
+    <button type="button" class="music-choose" id="musicShuffle">Shuffle playlist</button>
+    <ol class="music-tracklist" id="musicTracks"></ol>
+  </div>
+  <p class="music-status" id="musicStatus" role="status" aria-live="polite">Choose audio files from your device. Nothing is uploaded; files remain on your device.</p>
 </aside>
 <script>
 (function(){
   'use strict';
-  var tracks=[
-    {id:'8F14wrLVwuo',title:'Bhromor — Recall'},
-    {id:'wGF7PswOENQ',title:'The Night We Met — Lord Huron'},
-    {id:'6rvUyBiBtik',title:'Track 03'}
+  var byId=function(id){return document.getElementById(id)};
+  var launch=byId('musicLaunch'),panel=byId('portfolioMusic'),close=byId('musicClose'),input=byId('musicFiles'),audio=byId('musicAudio'),list=byId('musicTracks'),status=byId('musicStatus'),now=byId('musicNow'),count=byId('musicCount'),controls=byId('musicControls');
+  var tracks=[],index=0,seekPending=false,playPending=false,version=0;
+  var labels=[
+    [/humnava/i,'Humnava Mere — Jubin Nautiyal'],[/tera mera rishta/i,'Tera Mera Rishta'],[/indila.*love story/i,'Love Story — Indila'],[/abba.*winner/i,'The Winner Takes It All — ABBA'],[/a thousand years/i,'A Thousand Years — Christina Perri'],[/aaj bhi/i,'Aaj Bhi — Vishal Mishra'],[/bhromor/i,'Bhromor — Recall'],[/benche theke/i,'Benche Theke Labh Ki Bol — Arijit Singh']
   ];
-  var launch=document.getElementById('musicLaunch'),panel=document.getElementById('portfolioMusic'),close=document.getElementById('musicClose'),frame=document.getElementById('musicFrame'),list=document.getElementById('musicTracks'),status=document.getElementById('musicStatus'),count=document.getElementById('musicCount'),source=document.getElementById('musicSource');
-  var index=0,player=null,ready=false,opened=false,loadingAPI=false,version=0,buttons=[];
-  function announce(msg){status.textContent=msg}
-  function update(){
-    count.textContent=(index+1)+' / '+tracks.length;
-    source.href='https://www.youtube.com/watch?v='+tracks[index].id+'&t=30s';
-    buttons.forEach(function(b,i){b.setAttribute('aria-current',String(i===index));b.textContent=String(i+1).padStart(2,'0')+' · '+tracks[i].title});
+  function label(name){for(var i=0;i<labels.length;i++){if(labels[i][0].test(name))return labels[i][1]}return name.replace(/\.[^.]+$/,'')}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),tmp=a[i];a[i]=a[j];a[j]=tmp}return a}
+  function say(message){status.textContent=message}
+  function render(){
+    list.replaceChildren();
+    tracks.forEach(function(track,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=String(i+1).padStart(2,'0')+' · '+track.title;b.setAttribute('aria-current',String(i===index));b.addEventListener('click',function(){select(i,true)});li.appendChild(b);list.appendChild(li)});
+    count.textContent=(tracks.length?index+1:0)+' / '+tracks.length;now.textContent=tracks.length?tracks[index].title:'';
   }
-  tracks.forEach(function(track,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.addEventListener('click',function(){select(i,true)});li.appendChild(b);list.appendChild(li);buttons.push(b)});
-  function mount(){
-    var iframe=document.createElement('iframe');iframe.id='portfolioYouTubeFrame';iframe.title='YouTube music player';iframe.width='400';iframe.height='225';
-    iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
-    iframe.src='https://www.youtube-nocookie.com/embed/'+tracks[index].id+'?start=30&enablejsapi=1&playsinline=1&controls=1&origin='+encodeURIComponent(location.origin);
-    frame.replaceChildren(iframe);ready=false;
+  function play(){var token=version;audio.play().catch(function(){if(token===version)say('Press play to listen.')})}
+  function select(i,shouldPlay){
+    if(!tracks.length)return;
+    version++;index=(i+tracks.length)%tracks.length;audio.pause();seekPending=true;playPending=shouldPlay;audio.src=tracks[index].url;audio.load();render();say('Ready to start from 0:30.');
   }
-  function attach(){
-    if(!opened||player||!window.YT||typeof YT.Player!=='function'||!document.getElementById('portfolioYouTubeFrame'))return;
-    var current=version;
-    player=new YT.Player('portfolioYouTubeFrame',{events:{
-      onReady:function(e){if(!opened||current!==version)return;ready=true;try{e.target.cueVideoById({videoId:tracks[index].id,startSeconds:30})}catch(_){}},
-      onStateChange:function(e){if(!opened||current!==version)return;
-        if(e.data===YT.PlayerState.ENDED){select((index+1)%tracks.length,true);return}
-        if(e.data===YT.PlayerState.PLAYING){announce('Now playing');try{var data=e.target.getVideoData();if(data&&data.video_id===tracks[index].id&&data.title){tracks[index].title=data.title;update()}}catch(_){}}
-        else if(e.data===YT.PlayerState.PAUSED)announce('Paused');
-      },
-      onError:function(){if(opened&&current===version)announce('This track may not allow embedded playback. Open on YouTube or select another track.')},
-      onAutoplayBlocked:function(){if(opened&&current===version)announce('Press play in the video to continue.')}
-    }});
-  }
-  function api(){
-    if(window.YT&&typeof YT.Player==='function'){attach();return}
-    if(loadingAPI)return;
-    loadingAPI=true;var previous=window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady=function(){if(typeof previous==='function')previous();attach()};
-    var script=document.createElement('script');script.src='https://www.youtube.com/iframe_api';script.async=true;
-    script.onerror=function(){loadingAPI=false;announce('Use the video controls. Automatic track switching is unavailable.')};
-    document.head.appendChild(script);
-  }
-  function select(i,play){
-    index=(i+tracks.length)%tracks.length;update();announce('Loading from 0:30…');
-    if(ready&&player){try{if(play)player.loadVideoById({videoId:tracks[index].id,startSeconds:30});else player.cueVideoById({videoId:tracks[index].id,startSeconds:30});return}catch(_){}}
-    version++;if(player){try{player.destroy()}catch(_){}player=null}
-    mount();api();announce('Press play in the video to listen.');
-  }
-  function open(){if(opened)return;opened=true;version++;panel.hidden=false;launch.hidden=true;launch.setAttribute('aria-expanded','true');mount();update();api();announce('Press play in the video to listen.');close.focus({preventScroll:true})}
-  function shut(){if(!opened)return;opened=false;version++;ready=false;if(player){try{player.destroy()}catch(_){}player=null}frame.replaceChildren();panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false');launch.focus({preventScroll:true})}
-  launch.addEventListener('click',open);close.addEventListener('click',shut);
-  document.getElementById('musicPrev').addEventListener('click',function(){select(index-1,true)});
-  document.getElementById('musicNext').addEventListener('click',function(){select(index+1,true)});
-  panel.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();shut()}});
-  document.addEventListener('visibilitychange',function(){if(document.hidden&&ready&&player){try{player.pauseVideo()}catch(_){}}});
-  update();launch.hidden=false;
+  audio.addEventListener('loadedmetadata',function(){
+    if(!seekPending)return;seekPending=false;
+    var target=Number.isFinite(audio.duration)&&audio.duration>30?30:0;
+    if(target){try{audio.currentTime=target}catch(_){}}
+    if(playPending){playPending=false;play()}
+  });
+  audio.addEventListener('play',function(){say('Playing · '+(tracks[index]?tracks[index].title:''))});
+  audio.addEventListener('pause',function(){if(tracks.length&&!seekPending&&!audio.ended)say('Paused')});
+  audio.addEventListener('ended',function(){if(tracks.length>1&&index===tracks.length-1){var last=tracks[index];shuffle(tracks);if(tracks[0]===last){var temp=tracks[0];tracks[0]=tracks[1];tracks[1]=temp}select(0,true)}else select(index+1,true)});
+  audio.addEventListener('error',function(){seekPending=false;playPending=false;say('This audio could not be played. Choose another track.')});
+  function release(){audio.pause();audio.removeAttribute('src');audio.load();tracks.forEach(function(t){URL.revokeObjectURL(t.url)})}
+  input.addEventListener('change',function(){
+    var files=Array.from(input.files||[]).filter(function(f){return /^audio\//.test(f.type)||/\.(m4a|mp3|wav|ogg|aac|flac)$/i.test(f.name)});
+    if(!files.length)return;
+    release();tracks=shuffle(files.map(function(f){return {title:label(f.name),url:URL.createObjectURL(f)}}));controls.hidden=false;select(0,true);input.value='';
+  });
+  byId('musicChoose').addEventListener('click',function(){input.click()});
+  byId('musicPrev').addEventListener('click',function(){select(index-1,true)});
+  byId('musicNext').addEventListener('click',function(){select(index+1,true)});
+  byId('musicShuffle').addEventListener('click',function(){if(!tracks.length)return;shuffle(tracks);select(0,true)});
+  function open(){panel.hidden=false;launch.hidden=true;launch.setAttribute('aria-expanded','true');close.focus({preventScroll:true})}
+  function minimize(){panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false');launch.focus({preventScroll:true})}
+  launch.addEventListener('click',open);close.addEventListener('click',minimize);
+  panel.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();minimize()}});
+  window.addEventListener('pagehide',function(e){if(!e.persisted)release()});
+  launch.hidden=false;
 })();
 </script>
 </body>
