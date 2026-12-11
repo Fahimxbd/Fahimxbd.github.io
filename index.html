@@ -55,7 +55,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,45,48,.28),transparent 68%),linear-gradient(0deg,rgba(17,19,21,.34),transparent 32%);z-index:-1;pointer-events:none}
 .hero-inner{height:100%;position:relative;padding:125px var(--gutter) 55px}
 .hero-overline{position:absolute;top:24%;left:var(--gutter);font-size:14px;letter-spacing:.05em;line-height:1.6}.hero-overline span{display:block}
-.name-track{position:absolute;left:0;right:0;top:42%;transform:translateY(-50%);white-space:nowrap;overflow:hidden;z-index:2;pointer-events:none}
+
 .name-track span{display:inline-block;font-family:"Manrope",sans-serif;font-size:clamp(145px,19vw,370px);line-height:1.15;letter-spacing:-.09em;font-weight:500;animation:nameDrift 17s ease-in-out infinite alternate;transform:translateX(-5%);padding-right:8vw}
 @keyframes nameDrift{to{transform:translateX(-27%)}}
 .hero-role{position:absolute;left:var(--gutter);bottom:7%;font-size:clamp(20px,2.4vw,37px);line-height:1.4;letter-spacing:-.045em;z-index:3}
@@ -71,7 +71,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .work{padding-top:100px;background:#f2f2f3}.section-heading{font-size:clamp(55px,8vw,125px);line-height:1.03;letter-spacing:-.085em;font-weight:500;margin:0 0 60px}
 .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(35px,5vw,90px) 30px}.project{display:block;min-width:0}
 .project-visual{height:clamp(270px,33vw,510px);border-radius:2px;overflow:hidden;position:relative;background:#ddd;display:flex;align-items:center;justify-content:center;transition:filter .3s}.project:hover .project-visual{filter:brightness(.93)}.project-visual:after{content:"↗";position:absolute;right:18px;top:18px;width:62px;height:62px;background:#ffffffd9;display:grid;place-items:center;border-radius:50%;font-size:25px;transform:scale(.6);opacity:0;transition:.3s}.project:hover .project-visual:after{opacity:1;transform:scale(1)}
-.project-window{width:75%;height:70%;background:#fff;border-radius:8px;box-shadow:0 20px 45px #0005;transform:perspective(900px) rotateY(-8deg) rotateX(3deg);overflow:hidden;transition:transform .6s;position:relative}
+
 .project:hover .project-window{transform:perspective(900px) rotateY(0) rotateX(0) scale(1.03)}
 .window-top{height:28px;display:flex;align-items:center;padding:0 12px;background:#ffffffed;gap:6px;border-bottom:1px solid #ddd}.window-top i{width:6px;height:6px;border-radius:50%;background:#aaa}
 .window-body{padding:clamp(15px,2.8vw,45px);height:calc(100% - 28px);display:flex;flex-direction:column;justify-content:space-between}
@@ -114,7 +114,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .work{padding-top:90px}
 .plain-projects{display:block;border-top:1px solid #c9cacb}
 .simple-project{display:grid;grid-template-columns:minmax(0,1fr) 65px;align-items:center;gap:20px;border-bottom:1px solid #c9cacb;padding:35px 0;transition:padding .25s}
-.simple-project:hover{padding-left:10px}
+
 .project-index{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#888;display:block;margin-bottom:12px}
 .simple-project h3{font-weight:500;letter-spacing:-.065em;font-size:clamp(33px,4.5vw,64px);margin:0 0 14px}
 .simple-project p{color:#666;font-size:clamp(15px,1.3vw,18px);line-height:1.65;max-width:700px;margin:0 0 14px}
@@ -145,8 +145,8 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 .work{padding-top:70px}
 .simple-project{grid-template-columns:minmax(0,1fr) 40px;gap:8px;padding:27px 0}
 .simple-project h3{font-size:clamp(32px,9vw,44px)}
-.simple-project p{font-size:14px;line-height:1.5}
-.simple-project p br{display:none}
+
+
 .project-index{font-size:10px}
 .project-arrow{height:39px;width:39px;font-size:21px}
 }
@@ -551,6 +551,41 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 @media(prefers-reduced-motion:reduce) and (max-width:900px){.testimonial-slider.is-ready .testimonials-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce) and (max-width:600px){.testimonial-slider.is-ready .testimonials-grid{grid-template-columns:1fr}}
 </style>
+<style>
+
+/* Portfolio enhancements: keep the existing portrait, typography and welcome animation. */
+.hero-actions{position:absolute;z-index:5;left:5vw;bottom:20%;display:flex;flex-wrap:wrap;gap:9px;max-width:90%}
+.hero-actions a,.hero-motion-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 18px;border:1px solid #fff;border-radius:999px;font-size:14px;font-weight:600;line-height:1.2;background:#1b1b1e;color:white;cursor:pointer}
+.hero-actions a:first-child{background:white;color:#1b1b1e}.hero-actions a:hover,.hero-motion-toggle:hover{background:#455ce9;color:white}
+.hero-scroll{display:none}.hero-motion-toggle{position:absolute;right:5vw;top:17%;z-index:5;padding:7px 13px;font-size:12px;min-height:36px}
+.hero-marquee-track.is-paused{animation-play-state:paused}
+#work .featured-projects{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:3px 3px 20px;overscroll-behavior-inline:contain;align-items:stretch}
+#work .featured-project{flex:0 0 calc((100% - 36px)/3);min-width:0;scroll-snap-align:start;border:1px solid #dedee0;border-radius:18px;padding:16px;background:#fafafa;display:flex;flex-direction:column;gap:12px}
+#work .featured-project-title{padding:4px 0 13px;gap:8px}#work .featured-project-title h3{font-size:clamp(23px,3vw,38px);font-weight:500}#work .featured-project-title>span{font-size:22px}
+#work .featured-project-meta{display:block;padding:0;font-size:14px;line-height:1.55}#work .featured-project-meta a{display:inline-block;margin-top:9px}
+.project-preview{position:relative;display:grid;place-items:center;aspect-ratio:16/10;border:1px solid #e0e0e3;border-radius:10px;overflow:hidden;background:#eeece9;text-align:center;color:#343439}
+.project-preview img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.project-preview.has-image img{display:block}.project-preview.has-image .preview-fallback{visibility:hidden}
+.preview-fallback{padding:16px;display:grid;gap:8px;font-size:13px}.preview-fallback strong{font-size:clamp(19px,2.5vw,32px);letter-spacing:-.045em;font-weight:500}
+.project-feature-list{margin:0;padding-left:20px;font-size:13px;line-height:1.6;color:#55575c}
+.carousel-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.carousel-controls button,.motion-button{min-height:44px;border:1px solid #bfc0c4;border-radius:999px;padding:9px 16px;background:white;color:#1b1b1e;font-size:13px;cursor:pointer}
+.carousel-controls button:hover,.motion-button:hover{background:#1b1b1e;color:white}
+#work .more-work{padding-top:28px;gap:10px;flex-wrap:wrap}#work .more-work .outline-pill{min-height:48px;padding:14px 24px;font-size:15px}
+.project-case-studies{margin-top:clamp(50px,8vw,100px);border-top:1px solid #d5d5d8;padding-top:32px}
+.project-case-studies h3{font-size:clamp(27px,4.8vw,52px);font-weight:500;letter-spacing:-.05em;margin:0 0 20px}
+.case-study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.case-study-block{border:1px solid #d5d5d8;border-radius:14px;padding:clamp(18px,2.5vw,28px);background:#fafafa}
+.case-study-block:first-child{grid-column:1/-1}.case-study-block h4{margin:0 0 10px;font-size:21px;font-weight:600}.case-study-block p,.case-study-block li{font-size:15px;color:#51535a;line-height:1.65}.case-study-block p{margin:10px 0}.case-study-block ul{padding-left:20px}.case-study-block a{text-decoration:underline;text-underline-offset:3px}.case-study-block .case-label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#55575c;font-weight:600}
+.testimonial-controls{display:flex;justify-content:flex-end;margin:0 0 10px}.testimonial-track.is-paused{animation-play-state:paused!important}
+.testimonial-slider.is-ready .testimonial-viewport:hover .testimonial-track,.testimonial-slider.is-ready .testimonial-viewport:focus-within .testimonial-track{animation-play-state:paused}
+:where(a,button,summary,[tabindex]):focus-visible{outline:3px solid #455ce9;outline-offset:4px}
+.hero :where(a,button):focus-visible,.menu-panel a:focus-visible{outline-color:white;outline-offset:4px}
+.fade{opacity:1;transform:none}.reveal-ready .fade:not(.visible){opacity:0;transform:translateY(28px)}
+@media(max-width:1000px){#work .featured-project{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:700px){.hero-actions{bottom:19%;gap:7px}.hero-actions a{font-size:12px;padding:10px 13px}.hero-motion-toggle{top:15%;font-size:11px}.case-study-grid{grid-template-columns:minmax(0,1fr)}#work .featured-project{flex-basis:88%}#work .featured-projects{gap:12px}#work .featured-project-title h3{font-size:26px}.carousel-controls{justify-content:flex-start}}
+@media(max-height:550px) and (orientation:landscape){.hero-actions{bottom:22%}}
+@media(prefers-reduced-motion:reduce){.reveal-ready .fade:not(.visible){opacity:1;transform:none}.hero-motion-toggle,.carousel-controls [data-carousel-toggle],.testimonial-controls{display:none}.testimonial-slider.is-ready .testimonial-track{animation:none!important}}
+</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -615,7 +650,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 
     <h1 class="visually-hidden" id="heroTitle">Fahim Sikder (<span lang="bn">ফাহিম শিকদার</span>), Freelance Web and Software Developer</h1>
     <div class="hero-marquee" aria-hidden="true"><div class="hero-marquee-track"><div>Fahim Sikder&nbsp; — &nbsp;</div><div>Fahim Sikder&nbsp; — &nbsp;</div><div>Fahim Sikder&nbsp; — &nbsp;</div><div>Fahim Sikder&nbsp; — &nbsp;</div></div></div>
-    <a class="hero-scroll" href="#intro" aria-label="Scroll to introduction">↘</a>
+    <div class="hero-actions" aria-label="Portfolio actions"><a href="#work">View my work ↗</a><a href="#contact">Contact me</a></div><button type="button" class="hero-motion-toggle" data-hero-motion hidden aria-pressed="false">Pause animation</button>
     <div class="hero-role">Freelance<br>Designer &amp; Developer</div>
     <div class="hero-location"><span>Working remotely<br>Worldwide · Based in Bangladesh</span><div class="globe" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><g transform="rotate(-18 24 24)"><circle cx="24" cy="24" r="21.5"/><ellipse cx="24" cy="24" rx="10" ry="21.5"/><path d="M2.5 24h43M6 13.5c11 5 25 5 36 0M6 34.5c11-5 25-5 36 0"/></g></svg></div></div>
   </div>
@@ -632,33 +667,52 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 <section class="section work" id="work" aria-labelledby="workTitle">
   <p class="section-kicker">Selected work / 2026</p>
   <h2 class="section-heading" id="workTitle">Recent client projects<span style="color:#96999d">.</span></h2>
-  <div class="featured-projects" id="clientProjects" aria-labelledby="workTitle">
+  <div class="carousel-controls" aria-label="Project slider controls"><button type="button" data-carousel-prev aria-controls="clientProjects" aria-label="Previous project">←</button><button type="button" data-carousel-toggle aria-controls="clientProjects" aria-pressed="false">Pause slides</button><button type="button" data-carousel-next aria-controls="clientProjects" aria-label="Next project">→</button></div>
+  <div class="featured-projects" id="clientProjects" role="region" aria-label="Selected client projects, horizontally scrollable" tabindex="0">
     <article class="featured-project">
-      <a class="featured-project-title" href="https://nailenailsbeauty.es/" target="_blank" rel="noopener noreferrer" aria-label="Visit Nail e Nails Beauty website"><h3>Nail e Nails Beauty</h3><span aria-hidden="true">↗</span></a>
-      <div class="featured-project-meta"><p>Salon website, online appointments &amp; business management system · Segovia, Spain</p><a href="https://nailenailsbeauty.es/" target="_blank" rel="noopener noreferrer">nailenailsbeauty.es <span aria-hidden="true">↗</span></a></div>
+      <a class="project-preview" href="https://nailenailsbeauty.es/" target="_blank" rel="noopener noreferrer" aria-label="Visit Nail e Nails Beauty website"><span class="preview-fallback"><strong>Nail e Nails Beauty</strong><span>nailenailsbeauty.es ↗</span></span><img data-project-image="/assets/projects/nail-e-nails.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Nail e Nails Beauty public website screenshot"></a>
+      <a class="featured-project-title" href="https://nailenailsbeauty.es/" target="_blank" rel="noopener noreferrer"><h3>Nail e Nails Beauty</h3><span aria-hidden="true">↗</span></a>
+      <div class="featured-project-meta"><p>Segovia, Spain · Salon website &amp; business management</p><a href="https://nailenailsbeauty.es/" target="_blank" rel="noopener noreferrer">nailenailsbeauty.es ↗</a></div>
+      <ul class="project-feature-list"><li>Online appointment booking</li><li>Staff &amp; customer management</li><li>Payment records &amp; sales analytics</li></ul>
     </article>
     <article class="featured-project">
-      <a class="featured-project-title" href="https://luckynailferrara.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Lucky Nail Ferrara website"><h3>Lucky Nail Ferrara</h3><span aria-hidden="true">↗</span></a>
-      <div class="featured-project-meta"><p>Website design &amp; appointment booking</p><a href="https://luckynailferrara.com/" target="_blank" rel="noopener noreferrer">luckynailferrara.com <span aria-hidden="true">↗</span></a></div>
+      <a class="project-preview" href="https://luckynailferrara.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Lucky Nail Ferrara website"><span class="preview-fallback"><strong>Lucky Nail Ferrara</strong><span>luckynailferrara.com ↗</span></span><img data-project-image="/assets/projects/lucky-nail.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Lucky Nail Ferrara public website screenshot"></a>
+      <a class="featured-project-title" href="https://luckynailferrara.com/" target="_blank" rel="noopener noreferrer"><h3>Lucky Nail Ferrara</h3><span aria-hidden="true">↗</span></a>
+      <div class="featured-project-meta"><p>Ferrara, Italy · Salon website &amp; booking</p><a href="https://luckynailferrara.com/" target="_blank" rel="noopener noreferrer">luckynailferrara.com ↗</a></div>
+      <ul class="project-feature-list"><li>Service catalogue</li><li>Appointment calendar</li><li>Admin booking management</li></ul>
     </article>
     <article class="featured-project">
-      <a class="featured-project-title" href="https://shelust.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit She Lust website"><h3>She Lust</h3><span aria-hidden="true">↗</span></a>
-      <div class="featured-project-meta"><p>E-commerce design &amp; development</p><a href="https://shelust.com/" target="_blank" rel="noopener noreferrer">shelust.com <span aria-hidden="true">↗</span></a></div>
+      <a class="project-preview" href="https://shelust.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit She Lust website"><span class="preview-fallback"><strong>She Lust</strong><span>shelust.com ↗</span></span><img data-project-image="/assets/projects/she-lust.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="She Lust public website screenshot"></a>
+      <a class="featured-project-title" href="https://shelust.com/" target="_blank" rel="noopener noreferrer"><h3>She Lust</h3><span aria-hidden="true">↗</span></a>
+      <div class="featured-project-meta"><p>E-commerce design &amp; development</p><a href="https://shelust.com/" target="_blank" rel="noopener noreferrer">shelust.com ↗</a></div>
+      <ul class="project-feature-list"><li>Product presentation</li><li>Online shopping experience</li></ul>
     </article>
     <article class="featured-project">
-      <a class="featured-project-title" href="https://sheikhseeds.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Sheikh Seeds website"><h3>Sheikh Seeds</h3><span aria-hidden="true">↗</span></a>
-      <div class="featured-project-meta"><p>E-commerce design &amp; development</p><a href="https://sheikhseeds.com/" target="_blank" rel="noopener noreferrer">sheikhseeds.com <span aria-hidden="true">↗</span></a></div>
+      <a class="project-preview" href="https://sheikhseeds.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Sheikh Seeds website"><span class="preview-fallback"><strong>Sheikh Seeds</strong><span>sheikhseeds.com ↗</span></span><img data-project-image="/assets/projects/sheikh-seeds.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Sheikh Seeds public website screenshot"></a>
+      <a class="featured-project-title" href="https://sheikhseeds.com/" target="_blank" rel="noopener noreferrer"><h3>Sheikh Seeds</h3><span aria-hidden="true">↗</span></a>
+      <div class="featured-project-meta"><p>E-commerce design &amp; development</p><a href="https://sheikhseeds.com/" target="_blank" rel="noopener noreferrer">sheikhseeds.com ↗</a></div>
+      <ul class="project-feature-list"><li>Product catalogue</li><li>Shopping cart &amp; order flow</li></ul>
     </article>
   </div>
-  <div class="more-work"><button type="button" class="outline-pill" data-open-pricing aria-haspopup="dialog" aria-controls="servicesDialog" aria-label="More work — view services and pricing">More work</button></div>
+  <div class="more-work"><a class="outline-pill" href="#project-details">More work &amp; details ↘</a><button type="button" class="outline-pill" data-open-pricing aria-haspopup="dialog" aria-controls="servicesDialog">Services &amp; pricing ↗</button></div>
+  <div class="project-case-studies" id="project-details">
+    <h3>Project case studies.</h3>
+    <div class="case-study-grid">
+      <article class="case-study-block"><p class="case-label">Latest project · Segovia, Spain</p><h4>Nail e Nails Beauty</h4><p><strong>Goal:</strong> bring the salon's public website, appointment scheduling and internal management into one system.</p><p><strong>Solution:</strong> a Spanish-language, mobile-first website with a connected administration area.</p><ul><li>Service catalogue, online booking, cancellation and rescheduling.</li><li>Staff-specific availability, configurable opening hours and holidays.</li><li>Customer records and appointment history.</li><li>Owner and staff roles, payment records and sales analytics.</li><li>Next.js, Supabase and Cloudflare Workers.</li></ul><p>Only public website previews are shown; private administration and customer data are not published.</p><a href="https://nailenailsbeauty.es/" target="_blank" rel="noopener noreferrer">Visit the website ↗</a></article>
+      <article class="case-study-block"><h4>Lucky Nail Ferrara</h4><p>Salon website and online appointment system with service selection, scheduling and booking administration.</p><a href="https://luckynailferrara.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+      <article class="case-study-block"><h4>She Lust</h4><p>E-commerce website design and development focused on product presentation and the shopping experience.</p><a href="https://shelust.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+      <article class="case-study-block"><h4>Sheikh Seeds</h4><p>Online seed catalogue, shopping cart and order flow for a Bangladeshi e-commerce business.</p><a href="https://sheikhseeds.com/" target="_blank" rel="noopener noreferrer">Visit website ↗</a></article>
+    </div>
+  </div>
 </section>
 
 <section class="section testimonials" id="testimonials" aria-labelledby="testimonialsTitle">
 <h2 class="section-heading" id="testimonialsTitle">What my clients say<span style="color:#96999d">.</span></h2>
 <p class="testimonials-intro">Client testimonials from around the world.</p>
+<div class="testimonial-controls"><button type="button" class="motion-button" data-testimonial-toggle aria-pressed="false" aria-controls="testimonialTrack" hidden>Pause testimonials</button></div>
 <div class="testimonial-slider" data-testimonial-slider>
   <div class="testimonial-viewport">
-    <div class="testimonial-track"><div class="testimonials-grid"><figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>I had forgotten the password and email address associated with my Facebook account. I was worried because it contained important information, but Fahim successfully helped me recover my account.</blockquote><figcaption><strong>Aino</strong><span>🇫🇮 Finland</span></figcaption></figure>
+    <div class="testimonial-track" id="testimonialTrack"><div class="testimonials-grid"><figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>I had forgotten the password and email address associated with my Facebook account. I was worried because it contained important information, but Fahim successfully helped me recover my account.</blockquote><figcaption><strong>Aino</strong><span>🇫🇮 Finland</span></figcaption></figure>
 <figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>Fahim did a great job building a website for my salon. I can now receive appointments directly through the website, and it ranks number one on Google.</blockquote><figcaption><strong>Jessy</strong><span>🇮🇹 Italy</span></figcaption></figure>
 <figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>Fahim prepared a PDF mathematics study sheet for me covering trigonometry, calculus, and circles.</blockquote><figcaption><strong>Lily</strong><span>🇫🇮 Finland</span></figcaption></figure>
 <figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>I built a website using vibe coding but wasn't sure how to move forward. Fahim guided me, manually modified the code, and deployed my website on Cloudflare. My e-commerce business now generates nearly $5,000 per month.</blockquote><figcaption><strong>Bayzid</strong><span>🇧🇩 Bangladesh</span></figcaption></figure>
@@ -746,7 +800,6 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 </dialog>
 
 
-<!-- The exact Pixabay track is referenced locally. Controls only appear once that file is uploaded. -->
 <script>
 (function(){
   var b=document.getElementById('menuButton'),p=document.getElementById('menuPanel'),o=document.getElementById('menuBackdrop'),h=document.getElementById('siteHeader'),main=document.getElementById('content');
@@ -790,7 +843,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
    if(lastPricingTrigger && lastPricingTrigger.isConnected)lastPricingTrigger.focus();
  });
 
- var els=document.querySelectorAll('.fade');if('IntersectionObserver' in window){var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.12});els.forEach(function(el){observer.observe(el)})}else{els.forEach(function(el){el.classList.add('visible')})}
+ var els=document.querySelectorAll('.fade');if('IntersectionObserver' in window){var observer=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.12});els.forEach(function(el){observer.observe(el)});document.documentElement.classList.add('reveal-ready')}else{els.forEach(function(el){el.classList.add('visible')})}
 })();
 </script>
 
@@ -819,6 +872,33 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
   measure();
   slider.classList.add('is-ready');
   if('ResizeObserver' in window)new ResizeObserver(measure).observe(viewport);else window.addEventListener('resize',measure);
+})();
+</script>
+<script>
+
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function toggleMotion(button,track,pausedLabel,playingLabel){if(!button||!track)return;button.hidden=false;button.addEventListener('click',function(){var paused=track.classList.toggle('is-paused');button.setAttribute('aria-pressed',String(paused));button.textContent=paused?playingLabel:pausedLabel})}
+  toggleMotion(document.querySelector('[data-hero-motion]'),document.querySelector('.hero-marquee-track'),'Pause animation','Play animation');
+  toggleMotion(document.querySelector('[data-testimonial-toggle]'),document.querySelector('.testimonial-track'),'Pause testimonials','Play testimonials');
+  document.querySelectorAll('[data-project-image]').forEach(function(img){
+    var preview=img.closest('.project-preview');
+    img.addEventListener('load',function(){if(img.naturalWidth>0)preview.classList.add('has-image')});
+    img.addEventListener('error',function(){preview.classList.remove('has-image')});
+    // Capture files are local; missing images retain an honest text-only preview.
+    function loadImage(){img.src=img.dataset.projectImage}
+    if('IntersectionObserver' in window){var lazy=new IntersectionObserver(function(entries){if(entries.some(function(e){return e.isIntersecting})){lazy.disconnect();loadImage()}},{rootMargin:'250px'});lazy.observe(preview)}else loadImage();
+  });
+  var rail=document.getElementById('clientProjects'),prev=document.querySelector('[data-carousel-prev]'),next=document.querySelector('[data-carousel-next]'),toggle=document.querySelector('[data-carousel-toggle]');
+  if(!rail||!prev||!next||!toggle)return;
+  var paused=false,hover=false,focused=false,visible=false;
+  function move(dir){var card=rail.querySelector('.featured-project');if(!card)return;var gap=parseFloat(getComputedStyle(rail).columnGap)||0,step=card.getBoundingClientRect().width+gap,max=rail.scrollWidth-rail.clientWidth;if(max<2)return;var target=rail.scrollLeft+dir*step;if(dir>0&&rail.scrollLeft>=max-3)target=0;else if(dir<0&&rail.scrollLeft<=3)target=max;rail.scrollTo({left:Math.max(0,Math.min(max,target)),behavior:reduced.matches?'auto':'smooth'})}
+  prev.addEventListener('click',function(){move(-1)});next.addEventListener('click',function(){move(1)});
+  toggle.addEventListener('click',function(){paused=!paused;toggle.setAttribute('aria-pressed',String(paused));toggle.textContent=paused?'Play slides':'Pause slides'});
+  rail.addEventListener('pointerenter',function(){hover=true});rail.addEventListener('pointerleave',function(){hover=false});
+  rail.addEventListener('focusin',function(){focused=true});rail.addEventListener('focusout',function(e){if(!rail.contains(e.relatedTarget))focused=false});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(entries){visible=entries[0].isIntersecting},{threshold:.2}).observe(rail)}else visible=true;
+  setInterval(function(){if(visible&&!paused&&!hover&&!focused&&!reduced.matches&&!document.hidden)move(1)},4500);
 })();
 </script>
 </body>
