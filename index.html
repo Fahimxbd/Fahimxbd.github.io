@@ -923,7 +923,7 @@ html.greeting-active .music-dock{visibility:hidden}
       <div class="music-bottom"><div class="music-volume"><button class="music-icon" id="musicMute" type="button" aria-label="Mute music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg></button><input class="music-range" id="musicVolume" type="range" min="0" max="100" value="40" aria-label="Music volume"><span class="music-volume-value" id="musicVolumeValue">40%</span></div></div>
       <div class="music-playlist" id="musicPlaylist" hidden><div class="music-playlist-head"><span>Shuffled playlist</span><span id="musicPosition"></span></div><ol class="music-list" id="musicTracks"></ol></div>
     </div>
-    <audio id="musicAudio" preload="metadata"></audio>
+    <audio id="musicAudio" preload="auto"></audio>
   </div>
 </aside>
 <script>
@@ -932,16 +932,16 @@ html.greeting-active .music-dock{visibility:hidden}
   var $=function(id){return document.getElementById(id)};
   var dock=$('portfolioMusic'),audio=$('musicAudio'),expanded=$('musicExpanded'),expand=$('musicExpand'),status=$('musicStatus'),seek=$('musicSeek'),volume=$('musicVolume'),list=$('musicTracks'),playButtons=[$('musicPlay'),$('musicPlayLarge')];
   var tracks=[
-    ['humnava-mere.m4a','Humnava Mere','Jubin Nautiyal'],
-    ['tera-mera-rishta.m4a','Tera Mera Rishta','Mithoon · Saaj'],
-    ['love-story.m4a','Love Story','Indila'],
-    ['the-winner-takes-it-all.m4a','The Winner Takes It All','ABBA'],
-    ['a-thousand-years.m4a','A Thousand Years','Christina Perri'],
-    ['aaj-bhi.m4a','Aaj Bhi','Vishal Mishra'],
-    ['bhromor.m4a','Bhromor','Recall'],
-    ['benche-theke-labh-ki-bol.m4a','Benche Theke Labh Ki Bol','Arijit Singh']
-  ].map(function(t){return {url:'/assets/music/'+t[0],title:t[1],artist:t[2]}});
-  var index=0,serial=0,initialized=false,wantsPlay=true,blocked=false,randomStartPending=true,attempted=false,dragging=false,errors=0,buttons=[];
+    ['humnava-mere.m4a','Humnava Mere','Jubin Nautiyal',407.069025],
+    ['tera-mera-rishta.m4a','Tera Mera Rishta','Mithoon · Saaj',371.496054],
+    ['love-story.m4a','Love Story','Indila',316.418322],
+    ['the-winner-takes-it-all.m4a','The Winner Takes It All','ABBA',297.16898],
+    ['a-thousand-years.m4a','A Thousand Years','Christina Perri',285.233923],
+    ['aaj-bhi.m4a','Aaj Bhi','Vishal Mishra',263.709025],
+    ['bhromor.m4a','Bhromor','Recall',255.349841],
+    ['benche-theke-labh-ki-bol.m4a','Benche Theke Labh Ki Bol','Arijit Singh',252.796009]
+  ].map(function(t){return {url:'/assets/music/'+t[0],title:t[1],artist:t[2],duration:t[3]}});
+  var index=0,serial=0,initialized=false,wantsPlay=true,blocked=false,randomStartPending=true,attempted=false,dragging=false,errors=0,buttons=[],targetOffset=0,playAttempt=0;
   var playIcon="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5v14l11-7z\" fill=\"currentColor\" stroke=\"none\"/></svg>",pauseIcon="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5v14M16 5v14\" stroke-width=\"3.2\"/></svg>",expandIcon="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 15 6-6 6 6\"/></svg>",collapseIcon="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg>",volumeIcon="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12\"/></svg>",mutedIcon="<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9h4l5-4v14l-5-4H4zM16 9l5 6m0-6-5 6\"/></svg>";
   function shuffle(items){for(var i=items.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=items[i];items[i]=items[j];items[j]=t}return items}
   function say(message){status.textContent=message||'';status.hidden=!message;var t=tracks[index];if(t)$('musicArtist').textContent=blocked?'Tap play · '+t.artist:t.artist}
@@ -951,18 +951,23 @@ html.greeting-active .music-dock{visibility:hidden}
   function renderList(){list.replaceChildren();buttons=[];tracks.forEach(function(t,i){var li=document.createElement('li'),b=document.createElement('button'),num=document.createElement('span'),meta=document.createElement('span'),title=document.createElement('span'),artist=document.createElement('span');b.type='button';b.className='music-row';num.className='music-row-number';num.textContent=String(i+1).padStart(2,'0');meta.className='music-meta';title.className='music-title';title.textContent=t.title;artist.className='music-artist';artist.textContent=t.artist;meta.append(title,artist);b.append(num,meta);b.addEventListener('click',function(){select(i,true,true)});li.append(b);list.append(li);buttons.push(b)})}
   function render(){var t=tracks[index];$('musicNow').textContent=t.title;$('musicArtist').textContent=t.artist;$('musicCount').textContent='Track '+String(index+1).padStart(2,'0')+' / '+String(tracks.length).padStart(2,'0');$('musicPosition').textContent=(index+1)+' / '+tracks.length;buttons.forEach(function(b,i){b.setAttribute('aria-current',String(i===index))});updateTime();updatePlay()}
   function randomOffset(duration){if(!Number.isFinite(duration)||duration<4)return 0;var low=Math.min(30,duration*.18),high=Math.max(low,Math.min(duration*.8,duration-15));return low+Math.random()*(high-low)}
-  function positionTrack(){if(!randomStartPending||audio.readyState<1)return false;randomStartPending=false;try{audio.currentTime=randomOffset(audio.duration)}catch(_){}updateTime();return true}
-  function requestPlay(gestureTriggered){
+  function positionTrack(){if(!randomStartPending)return true;try{audio.currentTime=targetOffset;if(audio.readyState>=1)randomStartPending=false;updateTime();return true}catch(_){return false}}
+  function requestPlay(){
     if(!wantsPlay)return;
-    if(randomStartPending&&!positionTrack()&&!gestureTriggered){say('Loading music…');return}
-    var token=serial;attempted=true;
-    audio.play().then(function(){if(token===serial){blocked=false;say('')}}).catch(function(err){if(token!==serial||!wantsPlay)return;blocked=err.name==='NotAllowedError';say(blocked?'Tap play or anywhere to start sound.':'Unable to start. Tap play to retry.');updatePlay()});
+    positionTrack();
+    var token=serial,attempt=++playAttempt;attempted=true;
+    audio.play().then(function(){if(token===serial&&attempt===playAttempt&&wantsPlay){blocked=false;say('')}}).catch(function(err){if(token!==serial||attempt!==playAttempt||!wantsPlay||err.name==='AbortError')return;blocked=err.name==='NotAllowedError';say(blocked?'Tap play or anywhere to start sound.':'Unable to start. Tap play to retry.');updatePlay()});
   }
   function select(i,autoplay,random){
-    serial++;index=(i+tracks.length)%tracks.length;wantsPlay=autoplay;blocked=false;attempted=false;randomStartPending=random;audio.pause();audio.src=tracks[index].url;audio.load();render();say(autoplay?'Loading music…':'');
-    if(audio.readyState>=1){positionTrack();if(wantsPlay)requestPlay()}
+    serial++;playAttempt++;index=(i+tracks.length)%tracks.length;wantsPlay=autoplay;blocked=false;attempted=false;randomStartPending=random;targetOffset=random?randomOffset(tracks[index].duration):0;
+    audio.pause();audio.src=tracks[index].url;audio.load();positionTrack();render();say(autoplay?'Loading music…':'');
+    // Invoke play immediately, including inside a real user gesture when switching tracks.
+    if(wantsPlay)requestPlay();
   }
-  function toggle(){if(!audio.paused){wantsPlay=false;blocked=false;audio.pause();say('');return}wantsPlay=true;requestPlay(true)}
+  function toggle(){
+    if(!audio.paused||(wantsPlay&&attempted&&!blocked&&audio.readyState<2)){wantsPlay=false;blocked=false;playAttempt++;audio.pause();say('');updatePlay();return}
+    wantsPlay=true;requestPlay();
+  }
   function nextTrack(){var last=tracks[index];if(index===tracks.length-1){shuffle(tracks);if(tracks[0]===last&&tracks.length>1){var t=tracks[0];tracks[0]=tracks[1];tracks[1]=t}renderList();select(0,true,true)}else select(index+1,true,true)}
   audio.addEventListener('loadedmetadata',function(){positionTrack();updateTime();if(wantsPlay&&!attempted)requestPlay()});
   audio.addEventListener('durationchange',updateTime);audio.addEventListener('timeupdate',updateTime);audio.addEventListener('seeking',updateTime);
@@ -982,7 +987,7 @@ html.greeting-active .music-dock{visibility:hidden}
   expand.addEventListener('click',function(){showExpanded(expanded.hidden)});$('musicInfo').addEventListener('click',function(){showExpanded(expanded.hidden)});
   $('musicListToggle').addEventListener('click',function(){var el=$('musicPlaylist'),open=el.hidden;if(open&&expanded.hidden)showExpanded(true);el.hidden=!open;this.setAttribute('aria-expanded',String(open))});
   dock.addEventListener('keydown',function(e){if(e.key==='Escape')showExpanded(false)});
-  function gesture(e){if(!e.isTrusted||!wantsPlay||!audio.paused||!initialized||dock.contains(e.target))return;if(e.type==='pointerup'&&e.pointerType==='mouse')return;if(e.type==='keydown'&&e.key==='Escape')return;requestPlay(true)}
+  function gesture(e){if(!e.isTrusted||!wantsPlay||!audio.paused||!initialized||dock.contains(e.target))return;if(e.type==='pointerup'&&e.pointerType==='mouse')return;if(e.type==='keydown'&&e.key==='Escape')return;if(navigator.userActivation&&!navigator.userActivation.isActive)return;requestPlay()}
   document.addEventListener('click',gesture,true);document.addEventListener('pointerup',gesture,true);document.addEventListener('touchend',gesture,{capture:true,passive:true});document.addEventListener('keydown',gesture,true);
   window.addEventListener('pagehide',function(e){if(!e.persisted){wantsPlay=false;audio.pause()}});
   shuffle(tracks);renderList();setVolume();showExpanded(false);dock.hidden=false;initialized=true;select(0,true,true);
