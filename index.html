@@ -10,8 +10,7 @@
 <meta name="theme-color" content="#1b1b1e">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://fahimsikderai.com/">
-<link rel="preload" as="image" href="/assets/fahim-hero-mobile.jpg" media="(max-width: 700px)" fetchpriority="high">
-<link rel="preload" as="image" href="/assets/fahim-hero-desktop.jpg" media="(min-width: 701px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/fahim-hero-hq.webp 1122w, /assets/fahim-hero-2k.webp 1921w, /assets/fahim-hero-4k.webp 3073w" imagesizes="(max-width: 700px) max(100vw, 80svh), min(100vw, 92svh)" fetchpriority="high">
 <link rel="icon" href="/favicon.svg?v=20261204" type="image/svg+xml" sizes="any">
 <link rel="manifest" href="/site.webmanifest">
 <meta property="og:locale" content="en_US">
@@ -513,7 +512,7 @@ a{color:inherit;text-decoration:none}button{font:inherit}button,a{-webkit-tap-hi
 
 /* Fast portrait loading; the brief multilingual greeting runs independently. */
 .hero-image{filter:none;opacity:1;image-rendering:auto}
-.hero-shade{background:linear-gradient(0deg,rgba(14,21,34,.48),rgba(14,21,34,.08) 28%,transparent 47%),linear-gradient(180deg,#0001,transparent 10%)}
+.hero-shade{background:linear-gradient(0deg,rgba(14,21,34,.48),rgba(14,21,34,.06) 24%,transparent 38%),linear-gradient(180deg,#0001,transparent 10%)}
 .bengali-bio{font-family:system-ui,sans-serif;font-size:clamp(15px,1.4vw,18px)!important;line-height:1.85!important;color:#53565a}
 
 /* Brand social icons in the navigation and contact footer. */
@@ -672,7 +671,7 @@ html.greeting-active .music-dock{visibility:hidden}
 </nav>
 <main id="content">
 <section class="hero" id="top" aria-labelledby="heroTitle">
-  <picture><source media="(max-width: 700px)" srcset="/assets/fahim-hero-mobile.jpg"><img class="hero-image" src="/assets/fahim-hero-desktop.jpg" alt="Fahim Sikder (ফাহিম সিকদার), freelance web and software developer" width="1122" height="1402" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.parentNode.querySelector('source').remove();this.src='/assets/fahim-hero-hd.png'"></picture>
+  <picture><source type="image/webp" srcset="/assets/fahim-hero-hq.webp 1122w, /assets/fahim-hero-2k.webp 1921w, /assets/fahim-hero-4k.webp 3073w" sizes="(max-width: 700px) max(100vw, 80svh), min(100vw, 92svh)"><img class="hero-image" src="/assets/fahim-hero-hd.png" alt="Fahim Sikder (ফাহিম সিকদার), freelance web and software developer" width="1122" height="1402" loading="eager" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.parentNode.querySelector('source')?.remove();this.src='/assets/fahim-hero-desktop.jpg'"></picture>
   <div class="hero-shade"></div>
   <div class="hero-inner">
 
@@ -731,7 +730,7 @@ html.greeting-active .music-dock{visibility:hidden}
 <p class="testimonials-intro">Client testimonials from around the world.</p>
 <div class="testimonial-slider" data-testimonial-slider>
   <div class="testimonial-viewport" role="region" aria-label="Client testimonials, horizontally scrollable" tabindex="0">
-    <div class="testimonial-track" id="testimonialTrack"><div class="testimonials-grid"><figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>Fahim did an excellent job on my barbershop website, and I’m very happy with the result.</blockquote><p style="margin:0;font-size:14px;line-height:1.6;color:var(--muted)">The project gives customers a professional way to explore services and prices, view haircut styles, find the shop in Madrid and request appointments through WhatsApp. It also includes local SEO and Spanish and English guide pages.</p><figcaption><strong>Ernesto Alvarez</strong><span>🇪🇸 Madrid, Spain · Ernesto Barbershop</span><span>Paraphrased feedback · Project highlights</span></figcaption></figure>
+    <div class="testimonial-track" id="testimonialTrack"><div class="testimonials-grid"><figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>Fahim did an excellent job. Everything on my website works perfectly, and I honestly didn’t expect such beautiful work at such an affordable price. He built it exactly the way I wanted, and my website is now ranking number one on Google.</blockquote><figcaption><strong>Ernesto Alvarez <span role="img" aria-label="Spain">🇪🇸</span></strong></figcaption></figure>
 <figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>I had forgotten the password and email address associated with my Facebook account. I was worried because it contained important information, but Fahim successfully helped me recover my account.</blockquote><figcaption><strong>Aino</strong><span>🇫🇮 Finland</span></figcaption></figure>
 <figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>Fahim did a great job building a website for my salon. I can now receive appointments directly through the website, and it ranks number one on Google.</blockquote><figcaption><strong>Jessy</strong><span>🇮🇹 Italy</span></figcaption></figure>
 <figure class="testimonial-card"><span class="testimonial-quote" aria-hidden="true">“</span><blockquote>Fahim prepared a PDF mathematics study sheet for me covering trigonometry, calculus, and circles.</blockquote><figcaption><strong>Lily</strong><span>🇫🇮 Finland</span></figcaption></figure>
