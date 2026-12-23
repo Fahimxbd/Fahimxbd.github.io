@@ -1055,7 +1055,7 @@ body:has(#top.in-frame) #portfolioMusic:not(.is-expanded) .music-icon{color:whit
     audio.play().then(function(){if(token===serial&&attempt===playAttempt&&wantsPlay){blocked=false;say('')}}).catch(function(err){if(token!==serial||attempt!==playAttempt||!wantsPlay||err.name==='AbortError')return;blocked=err.name==='NotAllowedError';say(blocked?'Tap play or anywhere to start sound.':'Unable to start. Tap play to retry.');updatePlay()});
   }
   function select(i,autoplay,random){
-    serial++;playAttempt++;index=(i+tracks.length)%tracks.length;wantsPlay=autoplay;blocked=false;attempted=false;randomStartPending=random&&tracks[index].url!=='/assets/music/the-night-we-met.m4a';targetOffset=randomStartPending?randomOffset(tracks[index].duration):0;
+    serial++;playAttempt++;index=(i+tracks.length)%tracks.length;wantsPlay=autoplay;blocked=false;attempted=false;var featured=tracks[index].url==='/assets/music/the-night-we-met.m4a';randomStartPending=featured||random;targetOffset=featured?25:random?randomOffset(tracks[index].duration):0;
     audio.pause();audio.src=tracks[index].url;audio.load();positionTrack();render();say(autoplay?'Loading music…':'');
     // Invoke play immediately, including inside a real user gesture when switching tracks.
     if(wantsPlay)requestPlay();
@@ -1069,7 +1069,7 @@ body:has(#top.in-frame) #portfolioMusic:not(.is-expanded) .music-icon{color:whit
   audio.addEventListener('durationchange',updateTime);audio.addEventListener('timeupdate',updateTime);audio.addEventListener('seeking',updateTime);
   audio.addEventListener('play',function(){blocked=false;say('');updatePlay()});
   audio.addEventListener('playing',function(){errors=0;updatePlay()});audio.addEventListener('pause',updatePlay);
-  audio.addEventListener('ended',function(){if(!wantsPlay)return;if($('musicRepeat').getAttribute('aria-pressed')==='true'){audio.currentTime=0;requestPlay()}else nextTrack()});
+  audio.addEventListener('ended',function(){if(!wantsPlay)return;if($('musicRepeat').getAttribute('aria-pressed')==='true'){audio.currentTime=tracks[index].url==='/assets/music/the-night-we-met.m4a'?25:0;requestPlay()}else nextTrack()});
   $('musicRepeat').addEventListener('click',function(){this.setAttribute('aria-pressed',String(this.getAttribute('aria-pressed')!=='true'))});
   audio.addEventListener('error',function(){if(!wantsPlay)return;if(++errors<tracks.length){nextTrack()}else{wantsPlay=false;blocked=false;say('Music unavailable. Tap play to retry.');updatePlay()}});
   playButtons.forEach(function(b){b.addEventListener('click',toggle)});
